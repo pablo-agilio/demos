@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Northpath",
+    "name": "Northpath Immigration",
+    "industry": "Immigration",
+    "tagline": "Licensed Canadian immigration consultancy — Express Entry, work and study permits.",
+    "accent": "#F0A93B",
+    "brand": "#12594A",
+    "initials": "NP",
+    "locales": ["EN", "FR"],
+    "highlights": [
+      "Free CRS eligibility calculator",
+      "Secure client file workspace",
+      "Bilingual EN / FR",
+      "Assistant chat widget"
+    ],
+    "source": "Northpath Immigration.dc.html",
+    "status": "live"
+  },
+  {
+    "id": "HarborVale",
+    "name": "Harbor Vale Cross-Border",
+    "industry": "Finance",
+    "tagline": "US banking, treasury and compliance setup for foreign-owned entities.",
+    "accent": "#00A97A",
+    "brand": "#0B2A33",
+    "initials": "HV",
+    "locales": ["EN", "FR"],
+    "highlights": [
+      "Interactive setup quote builder",
+      "Entity and volume configurator",
+      "Bilingual EN / FR",
+      "Assistant chat widget"
+    ],
+    "source": "Harbor Vale Cross-Border.dc.html",
+    "status": "live"
+  }
+]

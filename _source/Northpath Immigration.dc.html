@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Northpath Immigration — Licensed Canadian immigration consultants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --np-pine:#12594A; --np-deep:#0B332B; --np-ink:#0C2620; --np-slate:#3B5C52;
+  --np-muted:#6E8A80; --np-amber:#F0A93B; --np-mist:#E7F2ED; --np-fog:#F6F9F7;
+  --np-line:#D6E6DF; --np-white:#fff;
+  --np-display:'Century Gothic','Questrial','Avenir Next',system-ui,sans-serif;
+  --np-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;font-family:var(--np-body);color:var(--np-ink);background:var(--np-white);-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{margin:0;font-family:var(--np-display);font-weight:700;letter-spacing:-0.02em;line-height:1.08;}
+p{margin:0;text-wrap:pretty;}
+a{color:var(--np-pine);text-decoration:none;}
+a:hover{color:var(--np-amber);}
+button,input,select,textarea{font:inherit;color:inherit;}
+@keyframes npFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes npPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,169,59,.5)}50%{box-shadow:0 0 0 12px rgba(240,169,59,0)}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;font-family:var(--np-body)">
+
+  <div style="background:var(--np-deep);color:rgba(255,255,255,.82);font-size:12.5px">
+    <div style="max-width:1200px;margin:0 auto;padding:9px 28px;display:flex;align-items:center;gap:22px">
+      <span style="display:flex;align-items:center;gap:7px"><span style="width:6px;height:6px;border-radius:50%;background:var(--np-amber)"></span>{{ c.top.tag }}</span>
+      <span style="opacity:.5">·</span>
+      <span>+1 (613) 555-0148</span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px">
+        <button onClick="{{ setEn }}" style="{{ enBtn }}">EN</button>
+        <button onClick="{{ setFr }}" style="{{ frBtn }}">FR</button>
+      </span>
+      <a href="#portal" style="color:#fff;display:flex;align-items:center;gap:7px;font-weight:500">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        {{ c.top.portal }}
+      </a>
+    </div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--np-line)">
+    <div style="max-width:1200px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:36px">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:11px;cursor:pointer">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#12594A"></circle>
+          <path d="M12 27 L20 11 L28 27" fill="none" stroke="#F0A93B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+          <circle cx="20" cy="11" r="3" fill="#fff"></circle>
+        </svg>
+        <span style="display:flex;flex-direction:column;line-height:1.05">
+          <span style="font-family:var(--np-display);font-weight:700;font-size:19px;letter-spacing:-0.02em;color:var(--np-ink)">Northpath</span>
+          <span style="font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--np-muted);font-weight:600">Immigration</span>
+        </span>
+      </div>
+      <nav style="display:flex;gap:4px;margin-left:8px">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+          <button onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button>
+        </sc-for>
+      </nav>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+        <button onClick="{{ goContact }}" style="background:var(--np-amber);color:var(--np-ink);border:0;border-radius:999px;padding:11px 22px;font-family:var(--np-display);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 2px 10px rgba(240,169,59,.35)" style-hover="filter:brightness(1.05);transform:translateY(-1px)">{{ c.nav.cta }}</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex:1">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <section style="background:radial-gradient(620px 340px at 108% 10%,rgba(18,89,74,.13),transparent 62%),radial-gradient(480px 300px at -8% 108%,rgba(240,169,59,.16),transparent 60%),var(--np-white);border-bottom:1px solid var(--np-line)">
+        <div style="max-width:1200px;margin:0 auto;padding:76px 28px 84px;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center">
+          <div>
+            <div style="display:flex;align-items:center;gap:11px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--np-pine);margin-bottom:18px">
+              <span style="width:28px;height:2px;background:var(--np-amber)"></span>{{ c.hero.eyebrow }}
+            </div>
+            <h1 style="font-size:53px;color:var(--np-ink);margin-bottom:20px;max-width:15ch">{{ c.hero.t1 }}<span style="background-image:linear-gradient(var(--np-amber),var(--np-amber));background-repeat:no-repeat;background-size:100% .26em;background-position:0 92%;padding:0 .06em">{{ c.hero.tu }}</span>{{ c.hero.t2 }}</h1>
+            <p style="font-size:17px;line-height:1.6;color:var(--np-slate);max-width:50ch;margin-bottom:30px">{{ c.hero.lead }}</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button onClick="{{ goAssess }}" style="background:var(--np-pine);color:#fff;border:0;border-radius:999px;padding:15px 28px;font-family:var(--np-display);font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 22px -8px rgba(18,89,74,.6)" style-hover="background:var(--np-deep)">{{ c.hero.cta1 }}</button>
+              <button onClick="{{ goServices }}" style="background:#fff;color:var(--np-ink);border:1px solid var(--np-line);border-radius:999px;padding:15px 28px;font-family:var(--np-display);font-weight:700;font-size:15px;cursor:pointer" style-hover="border-color:var(--np-pine)">{{ c.hero.cta2 }}</button>
+            </div>
+            <div style="margin-top:30px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--np-muted)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12594A" stroke-width="2.2"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+              {{ c.hero.trust }}
+            </div>
+          </div>
+          <div style="border-radius:22px;padding:26px;background:linear-gradient(150deg,#12594A,#0B332B 70%);position:relative;overflow:hidden;box-shadow:0 30px 60px -24px rgba(11,51,43,.55);min-height:400px;display:flex;flex-direction:column;justify-content:space-between">
+            <div style="position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(240,169,59,.45),transparent 65%);top:-70px;right:-70px"></div>
+            <div style="position:relative;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase">
+              <span style="width:7px;height:7px;border-radius:50%;background:#7FE0B8"></span>{{ c.hero.status }}
+            </div>
+            <div style="position:relative;background:#fff;border-radius:16px;padding:20px;box-shadow:0 18px 36px -14px rgba(0,0,0,.45)">
+              <div style="font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--np-muted);font-weight:600;margin-bottom:8px">{{ c.hero.cardMeta }}</div>
+              <div style="font-family:var(--np-display);font-weight:700;font-size:17px;color:var(--np-ink);margin-bottom:14px">{{ c.hero.cardTitle }}</div>
+              <sc-for list="{{ heroSteps }}" as="s" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--np-line);font-size:13px;color:var(--np-slate)">
+                  <span style="{{ s.dot }}"></span>{{ s.label }}
+                  <span style="margin-left:auto;font-size:11px;font-weight:600;color:{{ s.color }}">{{ s.state }}</span>
+                </div>
+              </sc-for>
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--np-line);display:flex;align-items:center;gap:8px;font-size:11px;color:var(--np-muted)">
+                <span style="width:16px;height:16px;border-radius:4px;background:var(--np-mist);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--np-pine)">CV</span>
+                {{ c.hero.poweredBy }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:var(--np-deep);color:#fff">
+        <div style="max-width:1200px;margin:0 auto;padding:32px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+            <div>
+              <div style="font-family:var(--np-display);font-weight:700;font-size:34px;color:var(--np-amber);line-height:1">{{ s.v }}</div>
+              <div style="font-size:12.5px;color:rgba(255,255,255,.72);margin-top:6px">{{ s.l }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background:var(--np-white)">
+        <div style="max-width:1200px;margin:0 auto;padding:84px 28px">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:38px">
+            <div>
+              <div style="font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--np-muted);margin-bottom:12px">{{ c.svc.eyebrow }}</div>
+              <h2 style="font-size:38px;color:var(--np-ink);max-width:18ch">{{ c.svc.title }}</h2>
+            </div>
+            <p style="font-size:15.5px;line-height:1.6;color:var(--np-slate);max-width:42ch">{{ c.svc.lead }}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+              <div onClick="{{ goServices }}" style="border:1px solid var(--np-line);border-radius:18px;padding:26px;background:var(--np-fog);cursor:pointer;transition:all .2s ease;display:flex;flex-direction:column" style-hover="border-color:var(--np-pine);background:#fff;transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(11,51,43,.4)">
+                <div style="width:40px;height:40px;border-radius:11px;background:var(--np-mist);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+                  <span style="font-family:var(--np-display);font-weight:700;font-size:15px;color:var(--np-pine)">{{ s.n }}</span>
+                </div>
+                <h3 style="font-size:18px;color:var(--np-ink);margin-bottom:9px">{{ s.title }}</h3>
+                <p style="font-size:13.5px;line-height:1.6;color:var(--np-slate);margin-bottom:16px">{{ s.desc }}</p>
+                <div style="margin-top:auto;font-size:12px;font-weight:600;color:var(--np-pine);display:flex;align-items:center;gap:6px">{{ s.price }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section id="assess" style="background:var(--np-mist);border-top:1px solid var(--np-line);border-bottom:1px solid var(--np-line)">
+        <div style="max-width:1200px;margin:0 auto;padding:80px 28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start">
+          <div style="position:sticky;top:110px">
+            <div style="font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--np-pine);margin-bottom:14px">{{ c.calc.eyebrow }}</div>
+            <h2 style="font-size:36px;color:var(--np-ink);margin-bottom:16px">{{ c.calc.title }}</h2>
+            <p style="font-size:15.5px;line-height:1.65;color:var(--np-slate);margin-bottom:24px">{{ c.calc.lead }}</p>
+            <sc-for list="{{ c.calc.notes }}" as="n" hint-placeholder-count="3">
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--np-slate);padding:6px 0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12594A" stroke-width="2.4" style="flex:none;margin-top:2px"><path d="M20 6L9 17l-5-5"></path></svg>{{ n }}
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid var(--np-line);border-radius:20px;box-shadow:0 24px 50px -28px rgba(11,51,43,.45);overflow:hidden">
+            <div style="padding:18px 26px;border-bottom:1px solid var(--np-line);display:flex;align-items:center;gap:10px">
+              <span style="width:22px;height:22px;border-radius:6px;background:var(--np-pine);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">CV</span>
+              <span style="font-family:var(--np-display);font-weight:700;font-size:14.5px">{{ c.calc.formName }}</span>
+              <span style="margin-left:auto;font-size:11px;color:var(--np-muted)">{{ c.calc.autosave }}</span>
+            </div>
+            <div style="padding:26px">
+              <sc-for list="{{ calcFields }}" as="f" hint-placeholder-count="4">
+                <div style="margin-bottom:22px">
+                  <div style="font-size:13px;font-weight:600;color:var(--np-ink);margin-bottom:10px">{{ f.label }}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4">
+                      <button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="border-top:1px solid var(--np-line);padding-top:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center">
+                <div>
+                  <div style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--np-muted);font-weight:600;margin-bottom:6px">{{ c.calc.scoreLabel }}</div>
+                  <div style="display:flex;align-items:baseline;gap:10px">
+                    <span style="font-family:var(--np-display);font-weight:700;font-size:40px;color:var(--np-pine);line-height:1">{{ score }}</span>
+                    <span style="font-size:13px;color:var(--np-muted)">/ 600</span>
+                  </div>
+                  <div style="margin-top:12px;height:8px;border-radius:999px;background:var(--np-mist);overflow:hidden">
+                    <div style="{{ scoreBar }}"></div>
+                  </div>
+                  <div style="margin-top:12px;font-size:13.5px;color:{{ verdictColor }};font-weight:600">{{ verdict }}</div>
+                  <p style="margin-top:6px;font-size:12.5px;color:var(--np-muted);line-height:1.5">{{ verdictNote }}</p>
+                </div>
+                <button onClick="{{ goContact }}" style="background:var(--np-amber);color:var(--np-ink);border:0;border-radius:999px;padding:14px 24px;font-family:var(--np-display);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap">{{ c.calc.cta }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:#fff">
+        <div style="max-width:1200px;margin:0 auto;padding:82px 28px">
+          <div style="text-align:center;margin-bottom:42px">
+            <div style="font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--np-muted);margin-bottom:12px">{{ c.proc.eyebrow }}</div>
+            <h2 style="font-size:38px;color:var(--np-ink)">{{ c.proc.title }}</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+            <sc-for list="{{ c.proc.steps }}" as="s" hint-placeholder-count="4">
+              <div style="position:relative;padding:28px 22px;border-radius:16px;background:var(--np-fog);border:1px solid var(--np-line)">
+                <div style="font-family:var(--np-display);font-weight:700;font-size:13px;color:var(--np-amber);letter-spacing:.14em;margin-bottom:14px">{{ s.n }}</div>
+                <h4 style="font-size:16.5px;color:var(--np-ink);margin-bottom:8px">{{ s.title }}</h4>
+                <p style="font-size:13px;line-height:1.6;color:var(--np-slate)">{{ s.desc }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:var(--np-fog);border-top:1px solid var(--np-line)">
+        <div style="max-width:1200px;margin:0 auto;padding:78px 28px">
+          <h2 style="font-size:34px;color:var(--np-ink);margin-bottom:34px;text-align:center">{{ c.testi.title }}</h2>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+            <sc-for list="{{ c.testi.items }}" as="t" hint-placeholder-count="3">
+              <figure style="margin:0;background:#fff;border:1px solid var(--np-line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px">
+                <div style="font-family:var(--np-display);font-size:30px;color:var(--np-amber);line-height:.6">&ldquo;</div>
+                <blockquote style="margin:0;font-size:15px;line-height:1.65;color:var(--np-ink)">{{ t.quote }}</blockquote>
+                <figcaption style="margin-top:auto;display:flex;align-items:center;gap:11px">
+                  <span style="width:36px;height:36px;border-radius:50%;background:var(--np-mist);color:var(--np-pine);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">{{ t.i }}</span>
+                  <span style="line-height:1.3">
+                    <span style="display:block;font-weight:600;font-size:13.5px;color:var(--np-ink)">{{ t.name }}</span>
+                    <span style="display:block;font-size:12px;color:var(--np-muted)">{{ t.role }}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+      <section style="background:var(--np-deep);color:#fff">
+        <div style="max-width:1200px;margin:0 auto;padding:64px 28px 70px">
+          <div style="font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--np-amber);margin-bottom:14px">{{ c.svcPage.eyebrow }}</div>
+          <h1 style="font-size:46px;color:#fff;max-width:20ch;margin-bottom:18px">{{ c.svcPage.title }}</h1>
+          <p style="font-size:17px;line-height:1.6;color:rgba(255,255,255,.8);max-width:58ch">{{ c.svcPage.lead }}</p>
+        </div>
+      </section>
+      <section style="background:#fff">
+        <div style="max-width:1200px;margin:0 auto;padding:72px 28px;display:flex;flex-direction:column;gap:18px">
+          <sc-for list="{{ c.svcPage.items }}" as="s" hint-placeholder-count="4">
+            <article style="display:grid;grid-template-columns:1fr 1.6fr auto;gap:40px;align-items:start;border:1px solid var(--np-line);border-radius:20px;padding:32px;background:var(--np-fog)">
+              <div>
+                <div style="display:inline-block;background:var(--np-mist);color:var(--np-pine);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:14px">{{ s.tag }}</div>
+                <h3 style="font-size:23px;color:var(--np-ink);margin-bottom:10px">{{ s.title }}</h3>
+                <p style="font-size:13.5px;line-height:1.6;color:var(--np-slate)">{{ s.desc }}</p>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 24px">
+                <sc-for list="{{ s.bullets }}" as="b" hint-placeholder-count="6">
+                  <div style="display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--np-slate)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#12594A" stroke-width="2.6" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"></path></svg>{{ b }}
+                  </div>
+                </sc-for>
+              </div>
+              <div style="text-align:right;min-width:170px">
+                <div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--np-muted);font-weight:600">{{ s.priceLabel }}</div>
+                <div style="font-family:var(--np-display);font-weight:700;font-size:28px;color:var(--np-ink);margin:6px 0 4px">{{ s.price }}</div>
+                <div style="font-size:12px;color:var(--np-muted);margin-bottom:16px">{{ s.priceNote }}</div>
+                <button onClick="{{ goContact }}" style="background:var(--np-pine);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-family:var(--np-display);font-weight:700;font-size:13.5px;cursor:pointer" style-hover="background:var(--np-deep)">{{ c.svcPage.book }}</button>
+              </div>
+            </article>
+          </sc-for>
+          <div style="margin-top:16px;border-radius:20px;padding:32px;background:var(--np-mist);display:flex;align-items:center;gap:28px">
+            <div>
+              <h3 style="font-size:21px;color:var(--np-ink);margin-bottom:8px">{{ c.svcPage.faqTitle }}</h3>
+              <p style="font-size:14px;color:var(--np-slate);line-height:1.6;max-width:60ch">{{ c.svcPage.faqLead }}</p>
+            </div>
+            <button onClick="{{ goContact }}" style="margin-left:auto;white-space:nowrap;background:var(--np-amber);color:var(--np-ink);border:0;border-radius:999px;padding:14px 26px;font-family:var(--np-display);font-weight:700;font-size:14.5px;cursor:pointer">{{ c.nav.cta }}</button>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+      <section style="background:radial-gradient(520px 300px at 92% 0%,rgba(240,169,59,.16),transparent 62%),var(--np-white);border-bottom:1px solid var(--np-line)">
+        <div style="max-width:1200px;margin:0 auto;padding:70px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center">
+          <div>
+            <div style="font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--np-pine);margin-bottom:14px">{{ c.about.eyebrow }}</div>
+            <h1 style="font-size:44px;color:var(--np-ink);margin-bottom:20px;max-width:16ch">{{ c.about.title }}</h1>
+            <p style="font-size:16.5px;line-height:1.7;color:var(--np-slate);margin-bottom:16px">{{ c.about.p1 }}</p>
+            <p style="font-size:16.5px;line-height:1.7;color:var(--np-slate)">{{ c.about.p2 }}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <sc-for list="{{ c.about.creds }}" as="cr" hint-placeholder-count="4">
+              <div style="border:1px solid var(--np-line);border-radius:16px;padding:22px;background:var(--np-fog)">
+                <div style="font-family:var(--np-display);font-weight:700;font-size:15px;color:var(--np-pine);margin-bottom:6px">{{ cr.k }}</div>
+                <div style="font-size:12.5px;color:var(--np-slate);line-height:1.55">{{ cr.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+      <section style="background:#fff">
+        <div style="max-width:1200px;margin:0 auto;padding:72px 28px">
+          <h2 style="font-size:32px;color:var(--np-ink);margin-bottom:8px">{{ c.about.teamTitle }}</h2>
+          <p style="font-size:15px;color:var(--np-slate);margin-bottom:32px">{{ c.about.teamLead }}</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <sc-for list="{{ c.about.team }}" as="p" hint-placeholder-count="4">
+              <div style="border:1px solid var(--np-line);border-radius:18px;overflow:hidden;background:var(--np-fog)">
+                <div style="height:120px;background:linear-gradient(150deg,#12594A,#0B332B);display:flex;align-items:center;justify-content:center">
+                  <span style="font-family:var(--np-display);font-weight:700;font-size:30px;color:rgba(255,255,255,.92)">{{ p.i }}</span>
+                </div>
+                <div style="padding:20px">
+                  <div style="font-family:var(--np-display);font-weight:700;font-size:16px;color:var(--np-ink)">{{ p.name }}</div>
+                  <div style="font-size:12.5px;color:var(--np-pine);margin:4px 0 10px;font-weight:600">{{ p.role }}</div>
+                  <div style="font-size:12.5px;color:var(--np-slate);line-height:1.55">{{ p.bio }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+      <section style="background:var(--np-fog)">
+        <div style="max-width:1200px;margin:0 auto;padding:64px 28px 84px;display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:start">
+          <div>
+            <div style="font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--np-pine);margin-bottom:14px">{{ c.contact.eyebrow }}</div>
+            <h1 style="font-size:40px;color:var(--np-ink);margin-bottom:18px">{{ c.contact.title }}</h1>
+            <p style="font-size:16px;line-height:1.65;color:var(--np-slate);margin-bottom:30px">{{ c.contact.lead }}</p>
+            <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--np-line)">
+              <sc-for list="{{ c.contact.info }}" as="i" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--np-line);font-size:13.5px">
+                  <span style="color:var(--np-muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px;padding-top:2px">{{ i.k }}</span>
+                  <span style="color:var(--np-ink);line-height:1.55">{{ i.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid var(--np-line);border-radius:22px;box-shadow:0 26px 54px -30px rgba(11,51,43,.5);overflow:hidden">
+            <div style="display:flex;border-bottom:1px solid var(--np-line)">
+              <sc-for list="{{ formTabs }}" as="t" hint-placeholder-count="2">
+                <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ formSent }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:64px 40px;text-align:center;animation:npFade .35s ease">
+                <div style="width:60px;height:60px;border-radius:50%;background:var(--np-mist);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12594A" stroke-width="2.4"><path d="M20 6L9 17l-5-5"></path></svg>
+                </div>
+                <h3 style="font-size:24px;color:var(--np-ink);margin-bottom:10px">{{ c.contact.sentTitle }}</h3>
+                <p style="font-size:14.5px;color:var(--np-slate);line-height:1.6;max-width:44ch;margin:0 auto 22px">{{ c.contact.sentBody }}</p>
+                <div style="display:inline-flex;align-items:center;gap:9px;background:var(--np-fog);border:1px solid var(--np-line);border-radius:10px;padding:11px 16px;font-size:12.5px;color:var(--np-muted)">
+                  <span style="width:18px;height:18px;border-radius:5px;background:var(--np-pine);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700">CV</span>
+                  {{ c.contact.sentRef }}
+                </div>
+                <div style="margin-top:26px">
+                  <button onClick="{{ resetForm }}" style="background:none;border:0;color:var(--np-pine);font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline">{{ c.contact.another }}</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:30px 32px 34px">
+                <sc-if value="{{ isIntake }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:8px;margin-bottom:26px">
+                    <sc-for list="{{ stepDots }}" as="d" hint-placeholder-count="3">
+                      <div style="flex:1">
+                        <div style="{{ d.bar }}"></div>
+                        <div style="{{ d.text }}">{{ d.label }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                  <sc-for list="{{ fields }}" as="f" hint-placeholder-count="6">
+                    <label style="{{ f.wrap }}">
+                      <span style="display:block;font-size:12.5px;font-weight:600;color:var(--np-ink);margin-bottom:7px">{{ f.label }}</span>
+                      <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
+                        <select value="{{ f.value }}" onChange="{{ f.onChange }}" style="width:100%;border:1px solid var(--np-line);border-radius:10px;padding:11px 12px;font-size:14px;background:#fff;color:var(--np-ink);outline:none" style-focus="border-color:var(--np-pine);box-shadow:0 0 0 3px rgba(18,89,74,.12)">
+                          <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3">
+                            <option value="{{ o }}">{{ o }}</option>
+                          </sc-for>
+                        </select>
+                      </sc-if>
+                      <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}">
+                        <textarea value="{{ f.value }}" onChange="{{ f.onChange }}" rows="4" placeholder="{{ f.ph }}" style="width:100%;border:1px solid var(--np-line);border-radius:10px;padding:11px 12px;font-size:14px;background:#fff;color:var(--np-ink);outline:none;resize:vertical;font-family:var(--np-body)" style-focus="border-color:var(--np-pine);box-shadow:0 0 0 3px rgba(18,89,74,.12)"></textarea>
+                      </sc-if>
+                      <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}">
+                        <input value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}" style="width:100%;border:1px solid var(--np-line);border-radius:10px;padding:11px 12px;font-size:14px;background:#fff;color:var(--np-ink);outline:none" style-focus="border-color:var(--np-pine);box-shadow:0 0 0 3px rgba(18,89,74,.12)" />
+                      </sc-if>
+                    </label>
+                  </sc-for>
+                </div>
+
+                <div style="margin-top:24px;display:flex;align-items:center;gap:14px">
+                  <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ back }}" style="background:#fff;border:1px solid var(--np-line);border-radius:999px;padding:13px 22px;font-family:var(--np-display);font-weight:700;font-size:14px;cursor:pointer;color:var(--np-ink)">{{ c.contact.back }}</button>
+                  </sc-if>
+                  <button onClick="{{ next }}" style="background:var(--np-pine);color:#fff;border:0;border-radius:999px;padding:13px 28px;font-family:var(--np-display);font-weight:700;font-size:14px;cursor:pointer" style-hover="background:var(--np-deep)">{{ nextLabel }}</button>
+                  <span style="margin-left:auto;font-size:11.5px;color:var(--np-muted);display:flex;align-items:center;gap:7px">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    {{ c.contact.secure }}
+                  </span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <section style="background:var(--np-pine);color:#fff">
+      <div style="max-width:1200px;margin:0 auto;padding:56px 28px;display:flex;align-items:center;gap:40px;flex-wrap:wrap">
+        <div>
+          <h2 style="font-size:30px;color:#fff;margin-bottom:8px">{{ c.band.title }}</h2>
+          <p style="font-size:15px;color:rgba(255,255,255,.8);max-width:56ch">{{ c.band.lead }}</p>
+        </div>
+        <button onClick="{{ goContact }}" style="margin-left:auto;background:var(--np-amber);color:var(--np-ink);border:0;border-radius:999px;padding:16px 30px;font-family:var(--np-display);font-weight:700;font-size:15px;cursor:pointer">{{ c.band.btn }}</button>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--np-ink);color:rgba(255,255,255,.72)">
+    <div style="max-width:1200px;margin:0 auto;padding:52px 28px 22px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#12594A"></circle>
+            <path d="M12 27 L20 11 L28 27" fill="none" stroke="#F0A93B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+            <circle cx="20" cy="11" r="3" fill="#fff"></circle>
+          </svg>
+          <span style="font-family:var(--np-display);font-weight:700;font-size:18px;color:#fff">Northpath</span>
+        </div>
+        <p style="font-size:13px;line-height:1.65;max-width:38ch">{{ c.footer.blurb }}</p>
+        <p style="font-size:11.5px;line-height:1.6;margin-top:14px;color:rgba(255,255,255,.45)">{{ c.footer.legal }}</p>
+      </div>
+      <sc-for list="{{ c.footer.cols }}" as="col" hint-placeholder-count="3">
+        <div>
+          <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:12px">{{ col.h }}</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+              <a href="#" style="color:rgba(255,255,255,.82);font-size:13px">{{ it }}</a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.12)">
+      <div style="max-width:1200px;margin:0 auto;padding:16px 28px;display:flex;gap:18px;font-size:11.5px;color:rgba(255,255,255,.45)">
+        <span>© 2026 Northpath Immigration Services Inc.</span>
+        <span style="margin-left:auto">{{ c.footer.built }}</span>
+      </div>
+    </div>
+  </footer>
+
+  <sc-if value="{{ demoBadge }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:20px;bottom:20px;z-index:80;background:rgba(12,38,32,.92);color:#fff;border-radius:999px;padding:8px 15px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700">Demo environment</div>
+  </sc-if>
+
+  <sc-if value="{{ chatEnabled }}" hint-placeholder-val="{{ true }}">
+  <div style="position:fixed;right:24px;bottom:24px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:14px">
+    <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="width:340px;background:#fff;border:1px solid var(--np-line);border-radius:18px;box-shadow:0 30px 60px -20px rgba(11,51,43,.45);overflow:hidden;animation:npFade .25s ease">
+        <div style="background:var(--np-pine);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:11px">
+          <span style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">NP</span>
+          <span style="line-height:1.25">
+            <span style="display:block;font-family:var(--np-display);font-weight:700;font-size:14.5px">{{ c.chat.title }}</span>
+            <span style="display:block;font-size:11px;color:rgba(255,255,255,.75)">{{ c.chat.status }}</span>
+          </span>
+          <button onClick="{{ toggleChat }}" style="margin-left:auto;background:none;border:0;color:rgba(255,255,255,.8);font-size:20px;cursor:pointer;line-height:1">×</button>
+        </div>
+        <div style="padding:18px;background:var(--np-fog);display:flex;flex-direction:column;gap:12px;max-height:260px;overflow:auto">
+          <sc-for list="{{ chatLog }}" as="m" hint-placeholder-count="2">
+            <div style="{{ m.style }}">{{ m.text }}</div>
+          </sc-for>
+        </div>
+        <div style="padding:12px;border-top:1px solid var(--np-line);display:flex;flex-wrap:wrap;gap:7px">
+          <sc-for list="{{ chatChips }}" as="q" hint-placeholder-count="3">
+            <button onClick="{{ q.pick }}" style="background:var(--np-mist);color:var(--np-pine);border:0;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer">{{ q.label }}</button>
+          </sc-for>
+        </div>
+        <div style="padding:9px 14px;border-top:1px solid var(--np-line);font-size:10.5px;color:var(--np-muted);display:flex;align-items:center;gap:7px">
+          <span style="width:15px;height:15px;border-radius:4px;background:var(--np-pine);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700">CV</span>
+          {{ c.chat.powered }}
+        </div>
+      </div>
+    </sc-if>
+    <button onClick="{{ toggleChat }}" style="width:58px;height:58px;border-radius:50%;border:0;background:var(--np-amber);color:var(--np-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:npPulse 3s infinite;box-shadow:0 12px 28px -8px rgba(240,169,59,.8)">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"></path></svg>
+    </button>
+  </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#F0A93B&quot;,&quot;options&quot;:[&quot;#F0A93B&quot;,&quot;#E2574C&quot;,&quot;#C9A227&quot;,&quot;#5AA9E6&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;showChat&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo surfaces&quot;},&quot;showDemoBadge&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo surfaces&quot;}}">
+class Component extends DCLogic {
+  state = { page:'home', lang:'en', chatOpen:false, tab:'contact', step:0, sent:false,
+    calc:{age:'25-32', edu:'bachelor', lang:'clb9', exp:'3-5'},
+    form:{name:'',email:'',country:'',phone:'',service:'',status:'',msg:'',target:''},
+    chatLog:[{who:'bot',text:'Hi! I can check which Canadian immigration stream fits you. What are you exploring?'}] };
+
+  static COPY = {
+    en:{
+      top:{tag:'ICCRC / CICC licensed · RCIC #R709842', portal:'Client portal'},
+      nav:{home:'Home', services:'Services', about:'About', contact:'Contact', cta:'Free assessment'},
+      hero:{eyebrow:'Canada · Express Entry · Work & study permits',
+        t1:'Your move to Canada, ', tu:'handled properly', t2:'.',
+        lead:'Northpath is a licensed Canadian immigration consultancy. We assess your eligibility honestly, build the file the officer expects, and keep you informed at every stage.',
+        cta1:'Check my eligibility', cta2:'See our services',
+        trust:'Regulated by the College of Immigration and Citizenship Consultants',
+        status:'Accepting new files', cardMeta:'Client file · MARQUES, R.',
+        cardTitle:'Express Entry — PR application', poweredBy:'Secure client workspace · CaseVault'},
+      heroSteps:[{label:'Language results (IELTS)',state:'Received'},{label:'ECA — WES report',state:'Received'},{label:'Employment letters',state:'In review'},{label:'ITA submission',state:'Scheduled'}],
+      stats:[{v:'1,240+',l:'Applications submitted since 2016'},{v:'96%',l:'Approval rate across all streams'},{v:'31',l:'Countries of origin served'},{v:'11 days',l:'Median time from intake to submission'}],
+      svc:{eyebrow:'What we do', title:'Four pathways, one accountable file manager.',
+        lead:'Every engagement is handled by a licensed consultant — never a salesperson. You get a fixed fee, a document checklist, and a named contact.'},
+      services:[
+        {n:'EE', title:'Express Entry & PR', desc:'Profile creation, CRS optimisation, provincial nominee strategy, and full ITA representation.', price:'From CAD $3,900'},
+        {n:'WP', title:'Work permits & LMIA', desc:'Employer-driven and open permits, LMIA applications, and CUSMA / IMP exemptions.', price:'From CAD $2,800'},
+        {n:'SP', title:'Study permits', desc:'Letter of acceptance review, proof of funds, statement of purpose, and PGWP planning.', price:'From CAD $1,450'},
+        {n:'FS', title:'Family sponsorship', desc:'Spousal, common-law and parent sponsorship, including relationship evidence packages.', price:'From CAD $3,200'}],
+      calc:{eyebrow:'Free eligibility check', title:'See where you stand before you pay anything.',
+        lead:'An indicative Comprehensive Ranking System estimate based on the four factors that move the score most. Two minutes, no account required.',
+        notes:['No credit card, no obligation','Reviewed by a licensed RCIC within one business day','Your answers are saved to a secure file, not a spreadsheet'],
+        formName:'CRS pre-assessment', autosave:'Saved automatically', scoreLabel:'Indicative CRS estimate', cta:'Book a review'},
+      calcFields:[
+        {id:'age', label:'Your age', options:[{v:'18-24',label:'18–24'},{v:'25-32',label:'25–32'},{v:'33-39',label:'33–39'},{v:'40+',label:'40 or older'}]},
+        {id:'edu', label:'Highest completed education', options:[{v:'secondary',label:'Secondary'},{v:'diploma',label:'Diploma'},{v:'bachelor',label:"Bachelor's"},{v:'masters',label:"Master's or PhD"}]},
+        {id:'lang', label:'English or French ability', options:[{v:'clb6',label:'CLB 6'},{v:'clb7',label:'CLB 7'},{v:'clb9',label:'CLB 9'},{v:'clb10',label:'CLB 10+'}]},
+        {id:'exp', label:'Skilled work experience', options:[{v:'0',label:'Under 1 year'},{v:'1-2',label:'1–2 years'},{v:'3-5',label:'3–5 years'},{v:'6+',label:'6+ years'}]}],
+      verdicts:{high:['Strong candidate','Recent Express Entry rounds have landed near this range. A provincial nomination would make it decisive.'],
+        mid:['Competitive with adjustments','A higher language band or a provincial stream is usually the fastest way to close the gap.'],
+        low:['Better suited to another stream','A study or work permit route into PR is likely a stronger path. We will map it with you.']},
+      proc:{eyebrow:'How it works', title:'A process built for people who hate surprises.',
+        steps:[{n:'STEP 01',title:'Free assessment',desc:'You complete the online pre-assessment. A licensed consultant reviews it and tells you honestly whether to proceed.'},
+          {n:'STEP 02',title:'Strategy call',desc:'45 minutes to pick the stream, the timeline, and the fixed fee. Nothing is signed before this.'},
+          {n:'STEP 03',title:'File build',desc:'You upload documents to your secure workspace. We chase the missing pieces and draft the submission letters.'},
+          {n:'STEP 04',title:'Submission & follow-up',desc:'We file, monitor, and respond to any officer request until a decision is issued.'}]},
+      testi:{title:'What clients say',
+        items:[{i:'RM',quote:'I had been refused once on my own. Northpath found the gap in my employment evidence in the first call and rebuilt the file. Approved in four months.',name:'Rafael Marques',role:'Software engineer · São Paulo → Ottawa'},
+          {i:'AK',quote:'The fixed fee was the reason we chose them and it never moved. Every document request came with an explanation of why it mattered.',name:'Amira Khalil',role:'Physician · Dubai → Halifax'},
+          {i:'JD',quote:'We sponsor tradespeople from three countries. Their LMIA turnaround and the client portal saved our HR team an enormous amount of chasing.',name:'Janet Doyle',role:'HR Director, Cascade Mechanical'}]},
+      svcPage:{eyebrow:'Services & fees', title:'Fixed fees. Named consultants. No hourly surprises.',
+        lead:'Professional fees below are for our representation. Government processing fees are paid directly to IRCC and are listed on your engagement letter.',
+        book:'Book a call', faqTitle:'Not sure which one applies to you?',
+        faqLead:'Most people arrive thinking they need one stream and leave on another. The free assessment exists precisely for that.',
+        items:[
+          {tag:'Permanent residence', title:'Express Entry & PR', desc:'End-to-end representation from profile to landing, including PNP strategy where it improves your odds.',
+            bullets:['Eligibility and CRS audit','Profile creation and updates','Provincial nominee strategy','ECA and language guidance','Full ITA document package','Post-ITA officer correspondence'],
+            priceLabel:'Professional fee', price:'$3,900', priceNote:'CAD · payable in 3 instalments'},
+          {tag:'Temporary residence', title:'Work permits & LMIA', desc:'For employers hiring abroad and for workers with an offer in hand. Includes exemption analysis.',
+            bullets:['LMIA application and advertising plan','Employer compliance review','CUSMA / IMP exemptions','Open and spousal work permits','Job offer and contract review','Extension and restoration filings'],
+            priceLabel:'Professional fee', price:'$2,800', priceNote:'CAD · employer fees quoted separately'},
+          {tag:'Students', title:'Study permits & PGWP', desc:'From letter of acceptance to post-graduation work permit, with the financial evidence officers actually accept.',
+            bullets:['Institution and DLI check','Proof of funds structuring','Statement of purpose review','Provincial attestation letter','Dependants and spousal permits','PGWP timing plan'],
+            priceLabel:'Professional fee', price:'$1,450', priceNote:'CAD · per applicant'},
+          {tag:'Family', title:'Family sponsorship', desc:'Spousal, common-law and parent sponsorship files, including relationship evidence that stands up to review.',
+            bullets:['Sponsor eligibility check','Relationship evidence package','Inland vs outland strategy','Interview preparation','Undertaking and income review','Appeal referral where needed'],
+            priceLabel:'Professional fee', price:'$3,200', priceNote:'CAD · per sponsored person'}]},
+      about:{eyebrow:'About Northpath', title:'Ten years of files, not funnels.',
+        p1:'Northpath was founded in Ottawa in 2016 by two consultants who had spent their careers inside settlement services and were tired of watching families pay for advice that could not work.',
+        p2:'We stay deliberately small. Every file has a named licensed consultant and a named coordinator, and we cap how many we take each month so that nothing sits in a queue.',
+        creds:[{k:'CICC licensed',v:'All consultants hold an active RCIC licence in good standing.'},{k:'Bilingual',v:'Service in English and French across every stream.'},{k:'E&O insured',v:'Professional liability coverage as required by the College.'},{k:'Ottawa & remote',v:'In-person in the National Capital Region, secure video elsewhere.'}],
+        teamTitle:'The people on your file', teamLead:'Four consultants and coordinators. You will meet the one handling your case on the first call.',
+        team:[{i:'ÉT',name:'Élise Tremblay',role:'Managing RCIC · R709842',bio:'Fifteen years in economic immigration. Leads Express Entry and provincial nominee files.'},
+          {i:'DO',name:'Daniel Osei',role:'RCIC · R712330',bio:'Former settlement caseworker. Handles work permits, LMIA and employer compliance.'},
+          {i:'PS',name:'Priya Sandhu',role:'Senior case coordinator',bio:'Runs the document workspace and keeps every submission deadline in view.'},
+          {i:'MC',name:'Marc Chartrand',role:'RCIC · R718004',bio:'Study permits, PGWP and family sponsorship. Works in French and English.'}]},
+      contact:{eyebrow:'Contact', title:'Tell us where you are in the process.',
+        lead:'Send a quick note or start a full intake. Either way a licensed consultant reads it — we do not use a call centre.',
+        info:[{k:'Office',v:'220 Laurier Avenue West, Suite 900\nOttawa, ON K1P 5Z9'},{k:'Phone',v:'+1 (613) 555-0148'},{k:'Email',v:'hello@northpath-immigration.ca'},{k:'Hours',v:'Mon–Fri, 9:00–18:00 ET · Evening calls by request'}],
+        tabs:{contact:'Quick contact', intake:'Start an intake'},
+        steps:['About you','Your situation','Goals'],
+        back:'Back', next:'Continue', submit:'Submit', secure:'Encrypted · stored in Canada',
+        sentTitle:'We have your file.', sentBody:'A licensed consultant will review it and reply within one business day. Check your inbox for a link to your secure workspace.',
+        sentRef:'File reference NP-2026-0417 created in CaseVault', another:'Send another message'},
+      fields:{contact:[{id:'name',label:'Full name',ph:'Rafael Marques'},{id:'email',label:'Email',ph:'you@company.com'},{id:'country',label:'Country of residence',ph:'Brazil'},{id:'service',label:'What are you asking about?',sel:['Express Entry / PR','Work permit or LMIA','Study permit','Family sponsorship','Something else']},{id:'msg',label:'Your message',area:true,ph:'A sentence or two about your situation.'}],
+        intake:[[{id:'name',label:'Full legal name',ph:'As it appears on your passport'},{id:'email',label:'Email',ph:'you@company.com'},{id:'phone',label:'Phone (with country code)',ph:'+55 11 90000 0000'},{id:'country',label:'Country of citizenship',ph:'Brazil'}],
+          [{id:'status',label:'Current immigration status',sel:['Outside Canada','Visitor in Canada','Work permit holder','Study permit holder','Refused or in appeal']},{id:'service',label:'Stream you are considering',sel:['Express Entry / PR','Work permit or LMIA','Study permit','Family sponsorship','Not sure yet']},{id:'msg',label:'Anything an officer should know',area:true,ph:'Previous refusals, medical or criminal inadmissibility, dependants.'}],
+          [{id:'target',label:'Target province or city',ph:'Ontario — Ottawa'},{id:'msg',label:'What does success look like for you?',area:true,ph:'Permanent residence within two years, family joining in year one.'}]]},
+      band:{title:'Start with the free assessment.', lead:'Two minutes online, reviewed by a licensed consultant within one business day.', btn:'Get my assessment'},
+      chat:{title:'Northpath assistant', status:'Typically replies in a few minutes', powered:'Forms and chat powered by CaseVault',
+        chips:['Am I eligible for Express Entry?','How much does representation cost?','Can you help with a refusal?'],
+        replies:{'Am I eligible for Express Entry?':'The four factors that matter most are age, education, language and skilled experience. Our two-minute pre-assessment gives you an indicative CRS score — want the link?',
+          'How much does representation cost?':'Fixed professional fees: PR from $3,900, work permits from $2,800, study permits from $1,450. Government fees are separate and paid to IRCC directly.',
+          'Can you help with a refusal?':'Yes. We review the officer notes first, then tell you whether a reapplication or an appeal is the stronger route. That review is free.'}},
+      footer:{blurb:'A licensed Canadian immigration consultancy based in Ottawa, serving clients in 31 countries.',
+        legal:'Northpath Immigration Services Inc. is not a law firm. Immigration advice is provided by consultants licensed by the College of Immigration and Citizenship Consultants.',
+        built:'A demonstration site · forms by CaseVault',
+        cols:[{h:'Services',items:['Express Entry & PR','Work permits & LMIA','Study permits','Family sponsorship']},{h:'Firm',items:['About us','Our consultants','Fees','Careers']},{h:'Resources',items:['Free assessment','Document checklists','Processing times','Client portal']}]}
+    },
+    fr:{
+      top:{tag:'Membre du CCIC · CRIC no R709842', portal:'Portail client'},
+      nav:{home:'Accueil', services:'Services', about:'À propos', contact:'Contact', cta:'Évaluation gratuite'},
+      hero:{eyebrow:'Canada · Entrée express · Permis de travail et d’études',
+        t1:'Votre projet canadien, ', tu:'mené correctement', t2:'.',
+        lead:'Northpath est un cabinet de consultation en immigration agréé. Nous évaluons votre admissibilité honnêtement, montons le dossier attendu par l’agent et vous tenons informé à chaque étape.',
+        cta1:'Vérifier mon admissibilité', cta2:'Voir nos services',
+        trust:'Réglementé par le Collège des consultants en immigration et en citoyenneté',
+        status:'Nouveaux dossiers acceptés', cardMeta:'Dossier client · MARQUES, R.',
+        cardTitle:'Entrée express — demande de RP', poweredBy:'Espace client sécurisé · CaseVault'},
+      heroSteps:[{label:'Résultats linguistiques (IELTS)',state:'Reçu'},{label:'ÉDE — rapport WES',state:'Reçu'},{label:'Lettres d’emploi',state:'En révision'},{label:'Soumission après IVC',state:'Planifiée'}],
+      stats:[{v:'1 240+',l:'Demandes soumises depuis 2016'},{v:'96 %',l:'Taux d’approbation, tous volets'},{v:'31',l:'Pays d’origine desservis'},{v:'11 jours',l:'Délai médian entre l’accueil et la soumission'}],
+      svc:{eyebrow:'Nos services', title:'Quatre voies, un responsable de dossier.',
+        lead:'Chaque mandat est traité par un consultant agréé — jamais par un vendeur. Honoraires fixes, liste de documents et interlocuteur nommé.'},
+      services:[
+        {n:'EE', title:'Entrée express et RP', desc:'Création de profil, optimisation du SCG, stratégie provinciale et représentation complète après l’IVC.', price:'Dès 3 900 $ CA'},
+        {n:'PT', title:'Permis de travail et EIMT', desc:'Permis fermés et ouverts, demandes d’EIMT et dispenses ACEUM / PMI.', price:'Dès 2 800 $ CA'},
+        {n:'PE', title:'Permis d’études', desc:'Révision de la lettre d’acceptation, preuve de fonds, lettre d’intention et planification du PTPD.', price:'Dès 1 450 $ CA'},
+        {n:'PF', title:'Parrainage familial', desc:'Parrainage de conjoint, conjoint de fait et parents, incluant le dossier de preuve de relation.', price:'Dès 3 200 $ CA'}],
+      calc:{eyebrow:'Évaluation gratuite', title:'Sachez où vous en êtes avant de payer quoi que ce soit.',
+        lead:'Une estimation indicative du Système de classement global fondée sur les quatre facteurs les plus déterminants. Deux minutes, sans compte.',
+        notes:['Sans carte de crédit ni engagement','Révisé par un CRIC agréé en un jour ouvrable','Vos réponses sont conservées dans un dossier sécurisé'],
+        formName:'Pré-évaluation SCG', autosave:'Enregistré automatiquement', scoreLabel:'Estimation SCG indicative', cta:'Réserver une révision'},
+      calcFields:[
+        {id:'age', label:'Votre âge', options:[{v:'18-24',label:'18 à 24'},{v:'25-32',label:'25 à 32'},{v:'33-39',label:'33 à 39'},{v:'40+',label:'40 et plus'}]},
+        {id:'edu', label:'Diplôme le plus élevé', options:[{v:'secondary',label:'Secondaire'},{v:'diploma',label:'Diplôme collégial'},{v:'bachelor',label:'Baccalauréat'},{v:'masters',label:'Maîtrise ou doctorat'}]},
+        {id:'lang', label:'Niveau d’anglais ou de français', options:[{v:'clb6',label:'NCLC 6'},{v:'clb7',label:'NCLC 7'},{v:'clb9',label:'NCLC 9'},{v:'clb10',label:'NCLC 10+'}]},
+        {id:'exp', label:'Expérience de travail qualifié', options:[{v:'0',label:'Moins d’un an'},{v:'1-2',label:'1 à 2 ans'},{v:'3-5',label:'3 à 5 ans'},{v:'6+',label:'6 ans et plus'}]}],
+      verdicts:{high:['Candidature solide','Les récentes rondes d’Entrée express se situent près de cette fourchette. Une nomination provinciale serait décisive.'],
+        mid:['Compétitif avec des ajustements','Un meilleur résultat linguistique ou un volet provincial est souvent la voie la plus rapide.'],
+        low:['Un autre volet conviendrait mieux','Un permis d’études ou de travail menant à la RP est probablement plus réaliste. Nous le planifierons avec vous.']},
+      proc:{eyebrow:'Notre démarche', title:'Un processus conçu pour éviter les surprises.',
+        steps:[{n:'ÉTAPE 01',title:'Évaluation gratuite',desc:'Vous remplissez la pré-évaluation en ligne. Un consultant agréé la révise et vous dit franchement s’il faut aller de l’avant.'},
+          {n:'ÉTAPE 02',title:'Appel stratégique',desc:'45 minutes pour choisir le volet, l’échéancier et les honoraires fixes. Rien n’est signé avant.'},
+          {n:'ÉTAPE 03',title:'Montage du dossier',desc:'Vous déposez vos documents dans votre espace sécurisé. Nous relançons et rédigeons les lettres de soumission.'},
+          {n:'ÉTAPE 04',title:'Soumission et suivi',desc:'Nous déposons, surveillons et répondons à toute demande de l’agent jusqu’à la décision.'}]},
+      testi:{title:'Ce que disent nos clients',
+        items:[{i:'RM',quote:'J’avais déjà été refusé seul. Northpath a trouvé la faille dans mes preuves d’emploi dès le premier appel. Approuvé en quatre mois.',name:'Rafael Marques',role:'Ingénieur logiciel · São Paulo → Ottawa'},
+          {i:'AK',quote:'Les honoraires fixes ont motivé notre choix et ils n’ont jamais bougé. Chaque demande de document était expliquée.',name:'Amira Khalil',role:'Médecin · Dubaï → Halifax'},
+          {i:'JD',quote:'Nous recrutons des gens de métier dans trois pays. Leur délai d’EIMT et le portail client ont énormément allégé nos RH.',name:'Janet Doyle',role:'Directrice RH, Cascade Mechanical'}]},
+      svcPage:{eyebrow:'Services et honoraires', title:'Honoraires fixes. Consultants nommés. Aucune surprise horaire.',
+        lead:'Les honoraires ci-dessous couvrent notre représentation. Les frais gouvernementaux sont payés directement à IRCC et figurent dans votre lettre de mandat.',
+        book:'Réserver un appel', faqTitle:'Vous ne savez pas quel volet s’applique?',
+        faqLead:'La plupart des gens arrivent en pensant à un volet et repartent avec un autre. L’évaluation gratuite existe exactement pour ça.',
+        items:[
+          {tag:'Résidence permanente', title:'Entrée express et RP', desc:'Représentation complète, du profil à l’établissement, incluant la stratégie provinciale lorsqu’elle améliore vos chances.',
+            bullets:['Audit d’admissibilité et du SCG','Création et mise à jour du profil','Stratégie de candidature provinciale','Encadrement ÉDE et tests linguistiques','Dossier complet post-IVC','Correspondance avec l’agent'],
+            priceLabel:'Honoraires', price:'3 900 $', priceNote:'CA · payable en 3 versements'},
+          {tag:'Résidence temporaire', title:'Permis de travail et EIMT', desc:'Pour les employeurs qui recrutent à l’étranger et les travailleurs avec une offre en main.',
+            bullets:['Demande d’EIMT et plan d’affichage','Revue de conformité de l’employeur','Dispenses ACEUM / PMI','Permis ouverts et de conjoint','Révision de l’offre d’emploi','Prolongations et rétablissements'],
+            priceLabel:'Honoraires', price:'2 800 $', priceNote:'CA · frais employeur en sus'},
+          {tag:'Étudiants', title:'Permis d’études et PTPD', desc:'De la lettre d’acceptation au permis post-diplôme, avec les preuves financières que les agents acceptent.',
+            bullets:['Vérification de l’EED','Structuration de la preuve de fonds','Révision de la lettre d’intention','Attestation provinciale','Permis pour conjoint et enfants','Planification du PTPD'],
+            priceLabel:'Honoraires', price:'1 450 $', priceNote:'CA · par demandeur'},
+          {tag:'Famille', title:'Parrainage familial', desc:'Conjoint, conjoint de fait et parents, avec une preuve de relation qui résiste à l’examen.',
+            bullets:['Admissibilité du répondant','Dossier de preuve de relation','Stratégie intérieure ou extérieure','Préparation à l’entrevue','Engagement et revenu','Renvoi en appel au besoin'],
+            priceLabel:'Honoraires', price:'3 200 $', priceNote:'CA · par personne parrainée'}]},
+      about:{eyebrow:'À propos', title:'Dix ans de dossiers, pas d’entonnoirs.',
+        p1:'Northpath a été fondé à Ottawa en 2016 par deux consultants issus des services d’établissement, lassés de voir des familles payer pour des conseils irréalisables.',
+        p2:'Nous restons délibérément petits. Chaque dossier a un consultant agréé et un coordonnateur nommés, et nous limitons le nombre de mandats mensuels.',
+        creds:[{k:'Agréé CCIC',v:'Tous nos consultants détiennent un permis CRIC actif et en règle.'},{k:'Bilingue',v:'Service en français et en anglais pour tous les volets.'},{k:'Assuré',v:'Assurance responsabilité professionnelle exigée par le Collège.'},{k:'Ottawa et à distance',v:'En personne dans la région de la capitale, en visioconférence ailleurs.'}],
+        teamTitle:'Les personnes affectées à votre dossier', teamLead:'Quatre consultants et coordonnateurs. Vous rencontrez le vôtre dès le premier appel.',
+        team:[{i:'ÉT',name:'Élise Tremblay',role:'CRIC directrice · R709842',bio:'Quinze ans en immigration économique. Dirige les dossiers d’Entrée express et provinciaux.'},
+          {i:'DO',name:'Daniel Osei',role:'CRIC · R712330',bio:'Ancien intervenant en établissement. Permis de travail, EIMT et conformité employeur.'},
+          {i:'PS',name:'Priya Sandhu',role:'Coordonnatrice principale',bio:'Gère l’espace documentaire et surveille chaque échéance de soumission.'},
+          {i:'MC',name:'Marc Chartrand',role:'CRIC · R718004',bio:'Permis d’études, PTPD et parrainage familial. Travaille en français et en anglais.'}]},
+      contact:{eyebrow:'Contact', title:'Dites-nous où vous en êtes.',
+        lead:'Envoyez un mot rapide ou démarrez un accueil complet. Dans les deux cas, un consultant agréé le lit — nous n’avons pas de centre d’appels.',
+        info:[{k:'Bureau',v:'220, avenue Laurier Ouest, bureau 900\nOttawa (Ontario) K1P 5Z9'},{k:'Téléphone',v:'+1 613 555-0148'},{k:'Courriel',v:'bonjour@northpath-immigration.ca'},{k:'Heures',v:'Lun–ven, 9 h à 18 h HE · Soirées sur demande'}],
+        tabs:{contact:'Message rapide', intake:'Démarrer un accueil'},
+        steps:['Vous','Votre situation','Objectifs'],
+        back:'Retour', next:'Continuer', submit:'Envoyer', secure:'Chiffré · hébergé au Canada',
+        sentTitle:'Nous avons votre dossier.', sentBody:'Un consultant agréé le révisera et répondra en un jour ouvrable. Surveillez votre boîte courriel pour le lien vers votre espace sécurisé.',
+        sentRef:'Dossier NP-2026-0417 créé dans CaseVault', another:'Envoyer un autre message'},
+      fields:{contact:[{id:'name',label:'Nom complet',ph:'Rafael Marques'},{id:'email',label:'Courriel',ph:'vous@entreprise.com'},{id:'country',label:'Pays de résidence',ph:'Brésil'},{id:'service',label:'Votre demande porte sur',sel:['Entrée express / RP','Permis de travail ou EIMT','Permis d’études','Parrainage familial','Autre chose']},{id:'msg',label:'Votre message',area:true,ph:'Une phrase ou deux sur votre situation.'}],
+        intake:[[{id:'name',label:'Nom légal complet',ph:'Tel qu’il figure sur le passeport'},{id:'email',label:'Courriel',ph:'vous@entreprise.com'},{id:'phone',label:'Téléphone (avec indicatif)',ph:'+55 11 90000 0000'},{id:'country',label:'Pays de citoyenneté',ph:'Brésil'}],
+          [{id:'status',label:'Statut d’immigration actuel',sel:['À l’extérieur du Canada','Visiteur au Canada','Titulaire d’un permis de travail','Titulaire d’un permis d’études','Refusé ou en appel']},{id:'service',label:'Volet envisagé',sel:['Entrée express / RP','Permis de travail ou EIMT','Permis d’études','Parrainage familial','Pas encore certain']},{id:'msg',label:'Ce qu’un agent devrait savoir',area:true,ph:'Refus antérieurs, interdictions de territoire, personnes à charge.'}],
+          [{id:'target',label:'Province ou ville visée',ph:'Ontario — Ottawa'},{id:'msg',label:'À quoi ressemble la réussite pour vous?',area:true,ph:'Résidence permanente en deux ans, famille réunie la première année.'}]]},
+      band:{title:'Commencez par l’évaluation gratuite.', lead:'Deux minutes en ligne, révisées par un consultant agréé en un jour ouvrable.', btn:'Obtenir mon évaluation'},
+      chat:{title:'Assistant Northpath', status:'Répond généralement en quelques minutes', powered:'Formulaires et clavardage propulsés par CaseVault',
+        chips:['Suis-je admissible à l’Entrée express?','Quels sont vos honoraires?','Pouvez-vous m’aider après un refus?'],
+        replies:{'Suis-je admissible à l’Entrée express?':'Les quatre facteurs déterminants sont l’âge, la scolarité, la langue et l’expérience qualifiée. Notre pré-évaluation de deux minutes vous donne un SCG indicatif — je vous envoie le lien?',
+          'Quels sont vos honoraires?':'Honoraires fixes : RP dès 3 900 $, permis de travail dès 2 800 $, permis d’études dès 1 450 $. Les frais gouvernementaux sont payés directement à IRCC.',
+          'Pouvez-vous m’aider après un refus?':'Oui. Nous examinons d’abord les notes de l’agent, puis nous vous disons si une nouvelle demande ou un appel est la meilleure voie. Cet examen est gratuit.'}},
+      footer:{blurb:'Cabinet de consultation en immigration agréé, établi à Ottawa et servant des clients dans 31 pays.',
+        legal:'Northpath Immigration Services Inc. n’est pas un cabinet d’avocats. Les conseils sont fournis par des consultants agréés par le Collège des consultants en immigration et en citoyenneté.',
+        built:'Site de démonstration · formulaires par CaseVault',
+        cols:[{h:'Services',items:['Entrée express et RP','Permis de travail et EIMT','Permis d’études','Parrainage familial']},{h:'Cabinet',items:['À propos','Nos consultants','Honoraires','Carrières']},{h:'Ressources',items:['Évaluation gratuite','Listes de documents','Délais de traitement','Portail client']}]}
+    }
+  };
+
+  static PTS = {
+    age:{'18-24':105,'25-32':110,'33-39':88,'40+':50},
+    edu:{secondary:30,diploma:98,bachelor:120,masters:140},
+    lang:{clb6:64,clb7:92,clb9:124,clb10:136},
+    exp:{'0':0,'1-2':53,'3-5':64,'6+':80}
+  };
+
+  go = (p) => () => { this.setState({page:p, sent:false}); window.scrollTo({top:0}); };
+
+  renderVals() {
+    const s = this.state, c = Component.COPY[s.lang];
+    const accent = this.props.accent ?? '#F0A93B';
+    if (typeof document !== 'undefined') document.documentElement.style.setProperty('--np-amber', accent);
+    const pill = (on) => `border:0;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;background:${on?'#F0A93B':'transparent'};color:${on?'#0C2620':'rgba(255,255,255,.7)'}`;
+    const navKeys = ['home','services','about','contact'];
+    const navItems = navKeys.map(k => ({
+      label:c.nav[k], go:this.go(k),
+      style:`background:${s.page===k?'var(--np-mist)':'transparent'};color:${s.page===k?'var(--np-pine)':'var(--np-slate)'};border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:${s.page===k?600:500};cursor:pointer`
+    }));
+
+    const P = Component.PTS;
+    const score = P.age[s.calc.age] + P.edu[s.calc.edu] + P.lang[s.calc.lang] + P.exp[s.calc.exp];
+    const vk = score >= 460 ? 'high' : score >= 380 ? 'mid' : 'low';
+    const vColor = vk === 'high' ? '#12594A' : vk === 'mid' ? '#B87A18' : '#8A5A3B';
+
+    const calcFields = c.calcFields.map(f => ({
+      label:f.label,
+      options:f.options.map(o => {
+        const on = s.calc[f.id] === o.v;
+        return { label:o.label, pick:() => this.setState(st => ({calc:{...st.calc,[f.id]:o.v}})),
+          style:`border:1px solid ${on?'#12594A':'var(--np-line)'};background:${on?'#12594A':'#fff'};color:${on?'#fff':'var(--np-slate)'};border-radius:999px;padding:9px 15px;font-size:13px;font-weight:${on?600:500};cursor:pointer;transition:all .15s ease` };
+      })
+    }));
+
+    const isIntake = s.tab === 'intake';
+    const rawFields = isIntake ? c.fields.intake[s.step] : c.fields.contact;
+    const fields = rawFields.map(f => ({
+      label:f.label, ph:f.ph || '', value:s.form[f.id] || '',
+      isSelect:!!f.sel, isArea:!!f.area, isText:!f.sel && !f.area,
+      options:f.sel || [],
+      wrap:`display:block;grid-column:${(f.area || f.sel) ? 'span 2' : 'span 1'}`,
+      onChange:(e) => { const v = e.target.value; this.setState(st => ({form:{...st.form,[f.id]:v}})); }
+    }));
+
+    const lastStep = !isIntake || s.step === 2;
+    const stepDots = isIntake ? c.contact.steps.map((label,i) => ({
+      label, bar:`height:4px;border-radius:999px;background:${i<=s.step?'#12594A':'var(--np-line)'}`,
+      text:`margin-top:8px;font-size:11.5px;font-weight:${i===s.step?600:500};color:${i<=s.step?'var(--np-pine)':'var(--np-muted)'}`
+    })) : [];
+
+    const chatLog = s.chatLog.map(m => ({ text:m.text,
+      style:m.who === 'bot'
+        ? 'background:#fff;border:1px solid var(--np-line);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--np-ink);max-width:88%'
+        : 'background:var(--np-pine);color:#fff;border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:13px;line-height:1.55;align-self:flex-end;max-width:88%' }));
+
+    return {
+      c, navItems, isHome:s.page==='home', isServices:s.page==='services', isAbout:s.page==='about', isContact:s.page==='contact',
+      goHome:this.go('home'), goServices:this.go('services'), goContact:this.go('contact'),
+      goAssess:() => { this.setState({page:'home'}); requestAnimationFrame(() => { const el = document.getElementById('assess'); if (el) window.scrollTo({top:el.offsetTop-70, behavior:'smooth'}); }); },
+      setEn:() => this.setState({lang:'en'}), setFr:() => this.setState({lang:'fr'}),
+      enBtn:pill(s.lang==='en'), frBtn:pill(s.lang==='fr'),
+      stats:c.stats, services:c.services,
+      heroSteps:c.heroSteps.map((h,i) => ({ label:h.label, state:h.state, color:i<2?'#12594A':i===2?'#B87A18':'#6E8A80',
+        dot:`width:7px;height:7px;border-radius:50%;flex:none;background:${i<2?'#12594A':i===2?'#F0A93B':'#D6E6DF'}` })),
+      calcFields, score, scoreBar:`height:100%;width:${Math.min(100, Math.round(score/6))}%;background:linear-gradient(90deg,#12594A,#F0A93B);transition:width .3s ease`,
+      verdict:c.verdicts[vk][0], verdictNote:c.verdicts[vk][1], verdictColor:vColor,
+      formTabs:['contact','intake'].map(k => ({ label:c.contact.tabs[k], go:() => this.setState({tab:k, step:0, sent:false}),
+        style:`flex:1;background:${s.tab===k?'#fff':'var(--np-fog)'};border:0;border-bottom:2px solid ${s.tab===k?'#12594A':'transparent'};padding:17px;font-family:var(--np-display);font-weight:700;font-size:14px;color:${s.tab===k?'var(--np-ink)':'var(--np-muted)'};cursor:pointer` })),
+      isIntake, fields, stepDots, formSent:s.sent, showForm:!s.sent,
+      canBack:isIntake && s.step > 0,
+      back:() => this.setState(st => ({step:Math.max(0, st.step-1)})),
+      next:() => lastStep ? this.setState({sent:true}) : this.setState(st => ({step:st.step+1})),
+      nextLabel:lastStep ? c.contact.submit : c.contact.next,
+      resetForm:() => this.setState({sent:false, step:0, form:{name:'',email:'',country:'',phone:'',service:'',status:'',msg:'',target:''}}),
+      chatEnabled:this.props.showChat ?? true, demoBadge:this.props.showDemoBadge ?? false,
+      chatOpen:s.chatOpen, toggleChat:() => this.setState(st => ({chatOpen:!st.chatOpen})), chatLog,
+      chatChips:c.chat.chips.map(q => ({ label:q, pick:() => this.setState(st => ({
+        chatLog:[...st.chatLog, {who:'me',text:q}, {who:'bot',text:c.chat.replies[q]}] })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

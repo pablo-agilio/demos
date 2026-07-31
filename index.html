@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo environments</title>
+<style>
+  :root {
+    --bg: #0B0E12; --panel: #12171E; --line: rgba(255,255,255,.10);
+    --ink: #F2F5F8; --muted: #8B98A8; --faint: #5C6877;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); min-height: 100vh;
+    font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(900px 500px at 12% -10%, rgba(0,169,122,.13), transparent 60%),
+      radial-gradient(800px 460px at 88% 0%, rgba(240,169,59,.11), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  a { color: inherit; text-decoration: none; }
+  .shell { max-width: 1180px; margin: 0 auto; padding: 0 28px 90px; }
+
+  header { padding: 64px 0 34px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px;
+    background: rgba(226,87,76,.13); border: 1px solid rgba(226,87,76,.35);
+    color: #FF8D82; border-radius: 999px; padding: 6px 13px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #E2574C; }
+  h1 { font-size: clamp(34px, 5.2vw, 54px); line-height: 1.04; letter-spacing: -.028em; font-weight: 700; }
+  .lede { margin-top: 16px; max-width: 62ch; color: var(--muted); font-size: 17px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 9px; padding: 6px 0 30px; }
+  .chip {
+    background: transparent; color: var(--muted); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 15px; font: inherit; font-size: 13px;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .chip:hover { color: var(--ink); border-color: rgba(255,255,255,.28); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #0B0E12; font-weight: 600; }
+  .chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+
+  .card {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    transition: transform .18s, border-color .18s, box-shadow .18s;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-3px); border-color: rgba(255,255,255,.26);
+    box-shadow: 0 26px 50px -24px rgba(0,0,0,.85); outline: none;
+  }
+
+  /* Abstract page preview built from the demo's own brand colours — no image assets. */
+  .thumb { position: relative; height: 168px; padding: 15px; background: var(--brand); overflow: hidden; }
+  .thumb::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(255,255,255,.12), transparent 55%);
+  }
+  .win { height: 100%; border-radius: 10px 10px 0 0; background: rgba(255,255,255,.96); overflow: hidden; }
+  .winbar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: #EDF1F4; }
+  .winbar i { width: 7px; height: 7px; border-radius: 50%; background: #C9D2DA; }
+  .winbar span {
+    margin-left: 7px; height: 11px; flex: 1; border-radius: 3px; background: #fff;
+    font: 600 8px/11px ui-monospace, monospace; color: #9AA7B3; padding-left: 7px;
+    overflow: hidden; white-space: nowrap;
+  }
+  .winbody { padding: 13px; display: flex; gap: 11px; }
+  .mark { width: 26px; height: 26px; border-radius: 7px; flex: none; background: var(--brand);
+          display: flex; align-items: center; justify-content: center;
+          color: #fff; font: 800 9px/1 sans-serif; letter-spacing: .04em; }
+  .lines { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+  .lines b { height: 8px; border-radius: 3px; background: #1B2733; width: 78%; display: block; }
+  .lines u { height: 5px; border-radius: 3px; background: #D5DDE4; display: block; }
+  .lines u:nth-of-type(2) { width: 88%; }
+  .lines u:nth-of-type(3) { width: 55%; }
+  .lines em { margin-top: 3px; height: 13px; width: 62px; border-radius: 4px; background: var(--accent); display: block; }
+
+  .body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+  .row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .ind {
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .loc { margin-left: auto; font-size: 11px; color: var(--faint); letter-spacing: .06em; }
+  h2 { font-size: 20px; letter-spacing: -.015em; font-weight: 650; }
+  .tag { margin-top: 8px; color: var(--muted); font-size: 14px; }
+  ul { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  li { font-size: 11.5px; color: var(--muted); background: rgba(255,255,255,.05);
+       border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; }
+  .go { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line);
+        display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .card:hover .go svg { transform: translateX(4px); }
+  .go svg { transition: transform .18s; }
+
+  .note { margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line);
+          color: var(--faint); font-size: 12.5px; max-width: 70ch; }
+  .msg { border: 1px dashed var(--line); border-radius: 16px; padding: 34px; color: var(--muted); }
+  .msg code { background: rgba(255,255,255,.07); border-radius: 5px; padding: 2px 7px;
+              font: 13px ui-monospace, monospace; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <span class="kicker">Simulated companies</span>
+    <h1>Demo environments</h1>
+    <p class="lede">
+      Fully interactive sample websites, one per industry. Pick a company below to open its
+      site — you can switch to another at any time from the pill in the bottom-left corner.
+    </p>
+  </header>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter by industry"></div>
+  <main class="grid" id="grid" aria-live="polite"></main>
+
+  <p class="note">
+    Every company, person, licence number, testimonial and price on these sites is fictional and
+    exists only to demonstrate the design. Nothing here is a real business or a real offer.
+  </p>
+</div>
+
+<script>
+  const grid = document.getElementById('grid');
+  const filters = document.getElementById('filters');
+  let demos = [];
+  let active = 'All';
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  const card = (d) => `
+    <a class="card" href="/${esc(d.id)}" style="--accent:${esc(d.accent)};--brand:${esc(d.brand)}"
+       aria-label="Open the ${esc(d.name)} demo">
+      <div class="thumb">
+        <div class="win">
+          <div class="winbar"><i></i><i></i><i></i><span>demos/${esc(d.id)}</span></div>
+          <div class="winbody">
+            <div class="mark">${esc(d.initials || d.id.slice(0, 2).toUpperCase())}</div>
+            <div class="lines"><b></b><u></u><u></u><u></u><em></em></div>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="row">
+          <span class="ind">${esc(d.industry)}</span>
+          <span class="loc">${esc((d.locales || []).join(' · '))}</span>
+        </div>
+        <h2>${esc(d.name)}</h2>
+        <p class="tag">${esc(d.tagline)}</p>
+        <ul>${(d.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+        <span class="go">Open demo
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>`;
+
+  function render() {
+    const shown = demos.filter((d) => active === 'All' || d.industry === active);
+    grid.innerHTML = shown.map(card).join('');
+    [...filters.children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === active)));
+  }
+
+  fetch('demos.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+    .then((list) => {
+      demos = list.filter((d) => d.status !== 'draft');
+      filters.innerHTML = ['All', ...new Set(demos.map((d) => d.industry))]
+        .map((v) => `<button class="chip" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`)
+        .join('');
+      filters.addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (b) { active = b.dataset.v; render(); }
+      });
+      render();
+    })
+    .catch(() => {
+      grid.innerHTML = `<div class="msg">
+        <strong>Could not load demos.json.</strong><br><br>
+        If you opened this file directly from disk, the browser blocks the read.
+        Serve the folder over HTTP instead: <code>npx serve .</code>
+      </div>`;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Harbor &amp; Vale — US banking and compliance for foreign-owned companies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --hv-navy:#101A2E; --hv-deep:#0A1120; --hv-ink:#14203A; --hv-slate:#48566F;
+  --hv-muted:#7B8798; --hv-mint:#00A97A; --hv-mint-soft:#E4F4EE; --hv-sand:#F5F2EC;
+  --hv-fog:#F8F9FB; --hv-line:#E3E1DA; --hv-white:#fff;
+  --hv-display:'Century Gothic','Questrial','Avenir Next',system-ui,sans-serif;
+  --hv-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;font-family:var(--hv-body);color:var(--hv-ink);background:var(--hv-white);-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{margin:0;font-family:var(--hv-display);font-weight:700;letter-spacing:-0.022em;line-height:1.08;}
+p{margin:0;text-wrap:pretty;}
+a{color:var(--hv-mint);text-decoration:none;}
+a:hover{color:var(--hv-navy);}
+button,input,select,textarea{font:inherit;color:inherit;}
+@keyframes hvFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;font-family:var(--hv-body)">
+
+  <div style="background:var(--hv-navy);color:rgba(255,255,255,.75);font-size:12.5px">
+    <div style="max-width:1220px;margin:0 auto;padding:9px 30px;display:flex;align-items:center;gap:20px">
+      <span>{{ c.top.tag }}</span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:2px">
+        <button onClick="{{ setEn }}" style="{{ enBtn }}">EN</button>
+        <button onClick="{{ setFr }}" style="{{ frBtn }}">FR</button>
+      </span>
+      <a href="#portal" style="color:#fff;display:flex;align-items:center;gap:7px;font-weight:500">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        {{ c.top.portal }}
+      </a>
+    </div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--hv-line)">
+    <div style="max-width:1220px;margin:0 auto;padding:15px 30px;display:flex;align-items:center;gap:40px">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:11px;cursor:pointer">
+        <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="7" fill="#101A2E"></rect>
+          <path d="M10 25V11M26 25V11M10 18h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+          <circle cx="26" cy="11" r="3.4" fill="#00A97A"></circle>
+        </svg>
+        <span style="display:flex;flex-direction:column;line-height:1.05">
+          <span style="font-family:var(--hv-display);font-weight:700;font-size:18.5px;letter-spacing:-0.02em;color:var(--hv-navy)">Harbor &amp; Vale</span>
+          <span style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--hv-muted);font-weight:600">Cross-border finance</span>
+        </span>
+      </div>
+      <nav style="display:flex;gap:2px">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+          <button onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button>
+        </sc-for>
+      </nav>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+        <button onClick="{{ goQuote }}" style="background:none;border:0;color:var(--hv-slate);font-size:14px;font-weight:500;cursor:pointer;padding:10px 4px" style-hover="color:var(--hv-navy)">{{ c.nav.quote }}</button>
+        <button onClick="{{ goContact }}" style="background:var(--hv-navy);color:#fff;border:0;border-radius:8px;padding:12px 22px;font-family:var(--hv-display);font-weight:700;font-size:14px;cursor:pointer" style-hover="background:var(--hv-deep)">{{ c.nav.cta }}</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex:1">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <section style="background:var(--hv-sand);border-bottom:1px solid var(--hv-line)">
+        <div style="max-width:1220px;margin:0 auto;padding:80px 30px 88px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--hv-line);border-radius:6px;padding:6px 12px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--hv-slate);margin-bottom:24px">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--hv-mint)"></span>{{ c.hero.eyebrow }}
+            </div>
+            <h1 style="font-size:54px;color:var(--hv-navy);margin-bottom:22px;max-width:16ch">{{ c.hero.t1 }}<span style="background-image:linear-gradient(rgba(0,169,122,.28),rgba(0,169,122,.28));background-repeat:no-repeat;background-size:100% .24em;background-position:0 90%">{{ c.hero.tu }}</span>{{ c.hero.t2 }}</h1>
+            <p style="font-size:17.5px;line-height:1.6;color:var(--hv-slate);max-width:52ch;margin-bottom:32px">{{ c.hero.lead }}</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px">
+              <button onClick="{{ goQuote }}" style="background:var(--hv-mint);color:#fff;border:0;border-radius:8px;padding:15px 28px;font-family:var(--hv-display);font-weight:700;font-size:15px;cursor:pointer" style-hover="filter:brightness(.94)">{{ c.hero.cta1 }}</button>
+              <button onClick="{{ goServices }}" style="background:#fff;color:var(--hv-navy);border:1px solid var(--hv-line);border-radius:8px;padding:15px 28px;font-family:var(--hv-display);font-weight:700;font-size:15px;cursor:pointer" style-hover="border-color:var(--hv-navy)">{{ c.hero.cta2 }}</button>
+            </div>
+            <div style="display:flex;gap:26px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--hv-line)">
+              <sc-for list="{{ c.hero.marks }}" as="m" hint-placeholder-count="3">
+                <div style="font-size:12.5px;color:var(--hv-muted);display:flex;align-items:center;gap:8px">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00A97A" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg>{{ m }}
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--hv-line);border-radius:14px;box-shadow:0 30px 60px -30px rgba(16,26,46,.45);overflow:hidden">
+            <div style="background:var(--hv-navy);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:10px">
+              <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:700">{{ c.hero.panelKicker }}</span>
+              <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(0,169,122,.22);color:#7FE9C4;border-radius:5px;padding:4px 9px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">{{ c.hero.panelState }}</span>
+            </div>
+            <div style="padding:22px">
+              <div style="font-family:var(--hv-display);font-weight:700;font-size:18px;color:var(--hv-navy);margin-bottom:4px">{{ c.hero.panelTitle }}</div>
+              <div style="font-size:12.5px;color:var(--hv-muted);margin-bottom:18px">{{ c.hero.panelSub }}</div>
+              <sc-for list="{{ panelRows }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--hv-line)">
+                  <span style="{{ r.dot }}"></span>
+                  <span style="font-size:13.5px;color:var(--hv-ink)">{{ r.label }}</span>
+                  <span style="{{ r.badge }}">{{ r.state }}</span>
+                </div>
+              </sc-for>
+              <div style="margin-top:18px;background:var(--hv-fog);border:1px solid var(--hv-line);border-radius:9px;padding:13px 15px;display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--hv-muted)">
+                <span style="width:17px;height:17px;border-radius:4px;background:var(--hv-navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700">CV</span>
+                {{ c.hero.panelFoot }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:#fff;border-bottom:1px solid var(--hv-line)">
+        <div style="max-width:1220px;margin:0 auto;padding:38px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+          <sc-for list="{{ c.stats }}" as="s" hint-placeholder-count="4">
+            <div style="border-left:2px solid var(--hv-mint);padding-left:16px">
+              <div style="font-family:var(--hv-display);font-weight:700;font-size:32px;color:var(--hv-navy);line-height:1">{{ s.v }}</div>
+              <div style="font-size:12.5px;color:var(--hv-muted);margin-top:6px;line-height:1.45">{{ s.l }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background:#fff">
+        <div style="max-width:1220px;margin:0 auto;padding:84px 30px">
+          <div style="max-width:60ch;margin-bottom:40px">
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hv-mint);margin-bottom:14px">{{ c.svc.eyebrow }}</div>
+            <h2 style="font-size:38px;color:var(--hv-navy);margin-bottom:14px">{{ c.svc.title }}</h2>
+            <p style="font-size:16px;line-height:1.65;color:var(--hv-slate)">{{ c.svc.lead }}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+            <sc-for list="{{ c.services }}" as="s" hint-placeholder-count="3">
+              <div onClick="{{ goServices }}" style="border:1px solid var(--hv-line);border-radius:12px;padding:30px;background:#fff;cursor:pointer;transition:all .2s ease;display:flex;flex-direction:column" style-hover="border-color:var(--hv-navy);box-shadow:0 18px 34px -22px rgba(16,26,46,.5);transform:translateY(-3px)">
+                <div style="font-family:var(--hv-display);font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--hv-mint);margin-bottom:18px">{{ s.n }}</div>
+                <h3 style="font-size:20px;color:var(--hv-navy);margin-bottom:10px">{{ s.title }}</h3>
+                <p style="font-size:14px;line-height:1.65;color:var(--hv-slate);margin-bottom:20px">{{ s.desc }}</p>
+                <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--hv-line);font-size:12.5px;color:var(--hv-muted)">{{ s.meta }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote" style="background:var(--hv-navy);color:#fff">
+        <div style="max-width:1220px;margin:0 auto;padding:82px 30px;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start">
+          <div style="position:sticky;top:110px">
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hv-mint);margin-bottom:14px">{{ c.quote.eyebrow }}</div>
+            <h2 style="font-size:36px;color:#fff;margin-bottom:16px">{{ c.quote.title }}</h2>
+            <p style="font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.72);margin-bottom:26px">{{ c.quote.lead }}</p>
+            <sc-for list="{{ c.quote.notes }}" as="n" hint-placeholder-count="3">
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,.8);padding:6px 0">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00A97A" stroke-width="2.6" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"></path></svg>{{ n }}
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 34px 70px -30px rgba(0,0,0,.6)">
+            <div style="padding:18px 26px;border-bottom:1px solid var(--hv-line);display:flex;align-items:center;gap:10px">
+              <span style="width:22px;height:22px;border-radius:5px;background:var(--hv-navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700">CV</span>
+              <span style="font-family:var(--hv-display);font-weight:700;font-size:14.5px;color:var(--hv-navy)">{{ c.quote.formName }}</span>
+              <span style="margin-left:auto;font-size:11px;color:var(--hv-muted)">{{ c.quote.autosave }}</span>
+            </div>
+            <div style="padding:28px">
+              <sc-for list="{{ quoteFields }}" as="f" hint-placeholder-count="3">
+                <div style="margin-bottom:22px">
+                  <div style="font-size:13px;font-weight:600;color:var(--hv-navy);margin-bottom:10px">{{ f.label }}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3">
+                      <button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="margin-bottom:22px">
+                <div style="font-size:13px;font-weight:600;color:var(--hv-navy);margin-bottom:10px">{{ c.quote.addonsLabel }}</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <sc-for list="{{ addons }}" as="a" hint-placeholder-count="3">
+                    <button onClick="{{ a.toggle }}" style="{{ a.style }}">
+                      <span style="{{ a.box }}"></span>
+                      <span style="flex:1;text-align:left">{{ a.label }}</span>
+                      <span style="font-size:12.5px;color:var(--hv-muted)">{{ a.price }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--hv-line);padding-top:22px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end">
+                <div>
+                  <div style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--hv-muted);font-weight:700;margin-bottom:10px">{{ c.quote.estLabel }}</div>
+                  <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">
+                    <span style="font-family:var(--hv-display);font-weight:700;font-size:38px;color:var(--hv-navy);line-height:1">{{ setupPrice }}</span>
+                    <span style="font-size:13px;color:var(--hv-muted)">{{ c.quote.setupSuffix }}</span>
+                  </div>
+                  <div style="display:flex;align-items:baseline;gap:8px">
+                    <span style="font-family:var(--hv-display);font-weight:700;font-size:22px;color:var(--hv-mint);line-height:1">{{ monthlyPrice }}</span>
+                    <span style="font-size:13px;color:var(--hv-muted)">{{ c.quote.monthlySuffix }}</span>
+                  </div>
+                  <p style="margin-top:12px;font-size:12.5px;color:var(--hv-muted);line-height:1.55;max-width:44ch">{{ c.quote.disclaimer }}</p>
+                </div>
+                <button onClick="{{ goContact }}" style="background:var(--hv-mint);color:#fff;border:0;border-radius:8px;padding:14px 24px;font-family:var(--hv-display);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap">{{ c.quote.cta }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:var(--hv-fog);border-bottom:1px solid var(--hv-line)">
+        <div style="max-width:1220px;margin:0 auto;padding:80px 30px">
+          <div style="text-align:center;max-width:52ch;margin:0 auto 40px">
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hv-mint);margin-bottom:12px">{{ c.proc.eyebrow }}</div>
+            <h2 style="font-size:36px;color:var(--hv-navy)">{{ c.proc.title }}</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <sc-for list="{{ c.proc.steps }}" as="s" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid var(--hv-line);border-radius:12px;padding:26px">
+                <div style="width:30px;height:30px;border-radius:7px;background:var(--hv-mint-soft);color:var(--hv-mint);display:flex;align-items:center;justify-content:center;font-family:var(--hv-display);font-weight:700;font-size:13px;margin-bottom:16px">{{ s.n }}</div>
+                <h4 style="font-size:16.5px;color:var(--hv-navy);margin-bottom:8px">{{ s.title }}</h4>
+                <p style="font-size:13px;line-height:1.6;color:var(--hv-slate);margin-bottom:12px">{{ s.desc }}</p>
+                <div style="font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hv-muted)">{{ s.time }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section style="background:#fff">
+        <div style="max-width:1220px;margin:0 auto;padding:80px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+          <sc-for list="{{ c.testi }}" as="t" hint-placeholder-count="3">
+            <figure style="margin:0;border:1px solid var(--hv-line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:18px;background:var(--hv-sand)">
+              <blockquote style="margin:0;font-size:15px;line-height:1.65;color:var(--hv-navy)">{{ t.quote }}</blockquote>
+              <figcaption style="margin-top:auto;display:flex;align-items:center;gap:11px;padding-top:16px;border-top:1px solid var(--hv-line)">
+                <span style="width:34px;height:34px;border-radius:8px;background:var(--hv-navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">{{ t.i }}</span>
+                <span style="line-height:1.3">
+                  <span style="display:block;font-weight:600;font-size:13.5px;color:var(--hv-navy)">{{ t.name }}</span>
+                  <span style="display:block;font-size:12px;color:var(--hv-muted)">{{ t.role }}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+      <section style="background:var(--hv-sand);border-bottom:1px solid var(--hv-line)">
+        <div style="max-width:1220px;margin:0 auto;padding:66px 30px 72px">
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hv-mint);margin-bottom:14px">{{ c.svcPage.eyebrow }}</div>
+          <h1 style="font-size:46px;color:var(--hv-navy);max-width:20ch;margin-bottom:18px">{{ c.svcPage.title }}</h1>
+          <p style="font-size:17px;line-height:1.6;color:var(--hv-slate);max-width:60ch">{{ c.svcPage.lead }}</p>
+        </div>
+      </section>
+      <section style="background:#fff">
+        <div style="max-width:1220px;margin:0 auto;padding:70px 30px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:56px;align-items:start">
+            <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+              <div style="{{ p.card }}">
+                <sc-if value="{{ p.featured }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:inline-block;background:var(--hv-mint);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:5px 11px;border-radius:5px;margin-bottom:16px">{{ c.svcPage.popular }}</div>
+                </sc-if>
+                <h3 style="{{ p.h }}">{{ p.name }}</h3>
+                <p style="{{ p.subStyle }}">{{ p.sub }}</p>
+                <div style="display:flex;align-items:baseline;gap:7px;margin:22px 0 6px">
+                  <span style="{{ p.priceStyle }}">{{ p.price }}</span>
+                  <span style="{{ p.unitStyle }}">{{ p.unit }}</span>
+                </div>
+                <div style="{{ p.noteStyle }}">{{ p.note }}</div>
+                <div style="display:flex;flex-direction:column;gap:10px;margin:22px 0 26px">
+                  <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="5">
+                    <div style="{{ p.featStyle }}">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{ p.tick }}" stroke-width="2.6" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"></path></svg>{{ f }}
+                    </div>
+                  </sc-for>
+                </div>
+                <button onClick="{{ goContact }}" style="{{ p.btn }}">{{ c.svcPage.choose }}</button>
+              </div>
+            </sc-for>
+          </div>
+          <h2 style="font-size:28px;color:var(--hv-navy);margin-bottom:20px">{{ c.svcPage.detailTitle }}</h2>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ c.svcPage.details }}" as="d" hint-placeholder-count="3">
+              <article style="display:grid;grid-template-columns:.9fr 1.5fr;gap:40px;border:1px solid var(--hv-line);border-radius:12px;padding:30px;background:var(--hv-fog)">
+                <div>
+                  <h3 style="font-size:20px;color:var(--hv-navy);margin-bottom:10px">{{ d.title }}</h3>
+                  <p style="font-size:13.5px;line-height:1.65;color:var(--hv-slate)">{{ d.desc }}</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 26px">
+                  <sc-for list="{{ d.bullets }}" as="b" hint-placeholder-count="6">
+                    <div style="display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--hv-slate)">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00A97A" stroke-width="2.6" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"></path></svg>{{ b }}
+                    </div>
+                  </sc-for>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+      <section style="background:var(--hv-sand);border-bottom:1px solid var(--hv-line)">
+        <div style="max-width:1220px;margin:0 auto;padding:70px 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hv-mint);margin-bottom:14px">{{ c.about.eyebrow }}</div>
+            <h1 style="font-size:44px;color:var(--hv-navy);margin-bottom:20px;max-width:17ch">{{ c.about.title }}</h1>
+            <p style="font-size:16.5px;line-height:1.7;color:var(--hv-slate);margin-bottom:16px">{{ c.about.p1 }}</p>
+            <p style="font-size:16.5px;line-height:1.7;color:var(--hv-slate)">{{ c.about.p2 }}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <sc-for list="{{ c.about.creds }}" as="cr" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid var(--hv-line);border-radius:11px;padding:22px">
+                <div style="font-family:var(--hv-display);font-weight:700;font-size:15px;color:var(--hv-navy);margin-bottom:6px">{{ cr.k }}</div>
+                <div style="font-size:12.5px;color:var(--hv-slate);line-height:1.55">{{ cr.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+      <section style="background:#fff">
+        <div style="max-width:1220px;margin:0 auto;padding:72px 30px">
+          <h2 style="font-size:32px;color:var(--hv-navy);margin-bottom:8px">{{ c.about.teamTitle }}</h2>
+          <p style="font-size:15px;color:var(--hv-slate);margin-bottom:32px">{{ c.about.teamLead }}</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <sc-for list="{{ c.about.team }}" as="p" hint-placeholder-count="4">
+              <div style="border:1px solid var(--hv-line);border-radius:12px;padding:24px;background:var(--hv-fog)">
+                <div style="width:52px;height:52px;border-radius:11px;background:var(--hv-navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--hv-display);font-weight:700;font-size:18px;margin-bottom:16px">{{ p.i }}</div>
+                <div style="font-family:var(--hv-display);font-weight:700;font-size:16px;color:var(--hv-navy)">{{ p.name }}</div>
+                <div style="font-size:12.5px;color:var(--hv-mint);margin:4px 0 10px;font-weight:600">{{ p.role }}</div>
+                <div style="font-size:12.5px;color:var(--hv-slate);line-height:1.55">{{ p.bio }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+      <section style="background:var(--hv-fog)">
+        <div style="max-width:1220px;margin:0 auto;padding:64px 30px 86px;display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:start">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hv-mint);margin-bottom:14px">{{ c.contact.eyebrow }}</div>
+            <h1 style="font-size:40px;color:var(--hv-navy);margin-bottom:18px">{{ c.contact.title }}</h1>
+            <p style="font-size:16px;line-height:1.65;color:var(--hv-slate);margin-bottom:30px">{{ c.contact.lead }}</p>
+            <div style="border-top:1px solid var(--hv-line)">
+              <sc-for list="{{ c.contact.info }}" as="i" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--hv-line);font-size:13.5px">
+                  <span style="color:var(--hv-muted);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:11px;padding-top:2px">{{ i.k }}</span>
+                  <span style="color:var(--hv-navy);line-height:1.55">{{ i.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid var(--hv-line);border-radius:14px;box-shadow:0 26px 54px -34px rgba(16,26,46,.6);overflow:hidden">
+            <div style="display:flex;border-bottom:1px solid var(--hv-line)">
+              <sc-for list="{{ formTabs }}" as="t" hint-placeholder-count="2">
+                <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ formSent }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:64px 40px;text-align:center;animation:hvFade .35s ease">
+                <div style="width:58px;height:58px;border-radius:14px;background:var(--hv-mint-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+                  <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#00A97A" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg>
+                </div>
+                <h3 style="font-size:24px;color:var(--hv-navy);margin-bottom:10px">{{ c.contact.sentTitle }}</h3>
+                <p style="font-size:14.5px;color:var(--hv-slate);line-height:1.6;max-width:46ch;margin:0 auto 22px">{{ c.contact.sentBody }}</p>
+                <div style="display:inline-flex;align-items:center;gap:9px;background:var(--hv-fog);border:1px solid var(--hv-line);border-radius:8px;padding:11px 16px;font-size:12.5px;color:var(--hv-muted)">
+                  <span style="width:18px;height:18px;border-radius:4px;background:var(--hv-navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700">CV</span>
+                  {{ c.contact.sentRef }}
+                </div>
+                <div style="margin-top:26px">
+                  <button onClick="{{ resetForm }}" style="background:none;border:0;color:var(--hv-mint);font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline">{{ c.contact.another }}</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:30px 32px 34px">
+                <sc-if value="{{ isIntake }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:8px;margin-bottom:26px">
+                    <sc-for list="{{ stepDots }}" as="d" hint-placeholder-count="3">
+                      <div style="flex:1">
+                        <div style="{{ d.bar }}"></div>
+                        <div style="{{ d.text }}">{{ d.label }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                  <sc-for list="{{ fields }}" as="f" hint-placeholder-count="6">
+                    <label style="{{ f.wrap }}">
+                      <span style="display:block;font-size:12.5px;font-weight:600;color:var(--hv-navy);margin-bottom:7px">{{ f.label }}</span>
+                      <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
+                        <select value="{{ f.value }}" onChange="{{ f.onChange }}" style="width:100%;border:1px solid var(--hv-line);border-radius:8px;padding:11px 12px;font-size:14px;background:#fff;color:var(--hv-ink);outline:none" style-focus="border-color:var(--hv-navy);box-shadow:0 0 0 3px rgba(0,169,122,.16)">
+                          <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3">
+                            <option value="{{ o }}">{{ o }}</option>
+                          </sc-for>
+                        </select>
+                      </sc-if>
+                      <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}">
+                        <textarea value="{{ f.value }}" onChange="{{ f.onChange }}" rows="4" placeholder="{{ f.ph }}" style="width:100%;border:1px solid var(--hv-line);border-radius:8px;padding:11px 12px;font-size:14px;background:#fff;color:var(--hv-ink);outline:none;resize:vertical;font-family:var(--hv-body)" style-focus="border-color:var(--hv-navy);box-shadow:0 0 0 3px rgba(0,169,122,.16)"></textarea>
+                      </sc-if>
+                      <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}">
+                        <input value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}" style="width:100%;border:1px solid var(--hv-line);border-radius:8px;padding:11px 12px;font-size:14px;background:#fff;color:var(--hv-ink);outline:none" style-focus="border-color:var(--hv-navy);box-shadow:0 0 0 3px rgba(0,169,122,.16)" />
+                      </sc-if>
+                    </label>
+                  </sc-for>
+                </div>
+
+                <div style="margin-top:24px;display:flex;align-items:center;gap:14px">
+                  <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ back }}" style="background:#fff;border:1px solid var(--hv-line);border-radius:8px;padding:13px 22px;font-family:var(--hv-display);font-weight:700;font-size:14px;cursor:pointer;color:var(--hv-navy)">{{ c.contact.back }}</button>
+                  </sc-if>
+                  <button onClick="{{ next }}" style="background:var(--hv-navy);color:#fff;border:0;border-radius:8px;padding:13px 28px;font-family:var(--hv-display);font-weight:700;font-size:14px;cursor:pointer" style-hover="background:var(--hv-deep)">{{ nextLabel }}</button>
+                  <span style="margin-left:auto;font-size:11.5px;color:var(--hv-muted);display:flex;align-items:center;gap:7px">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    {{ c.contact.secure }}
+                  </span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <section style="background:var(--hv-navy);color:#fff">
+      <div style="max-width:1220px;margin:0 auto;padding:58px 30px;display:flex;align-items:center;gap:40px;flex-wrap:wrap">
+        <div>
+          <h2 style="font-size:30px;color:#fff;margin-bottom:8px">{{ c.band.title }}</h2>
+          <p style="font-size:15px;color:rgba(255,255,255,.72);max-width:58ch">{{ c.band.lead }}</p>
+        </div>
+        <button onClick="{{ goContact }}" style="margin-left:auto;background:var(--hv-mint);color:#fff;border:0;border-radius:8px;padding:16px 30px;font-family:var(--hv-display);font-weight:700;font-size:15px;cursor:pointer">{{ c.band.btn }}</button>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--hv-deep);color:rgba(255,255,255,.7)">
+    <div style="max-width:1220px;margin:0 auto;padding:52px 30px 22px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="7" fill="#1B2743"></rect>
+            <path d="M10 25V11M26 25V11M10 18h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+            <circle cx="26" cy="11" r="3.4" fill="#00A97A"></circle>
+          </svg>
+          <span style="font-family:var(--hv-display);font-weight:700;font-size:17px;color:#fff">Harbor &amp; Vale</span>
+        </div>
+        <p style="font-size:13px;line-height:1.65;max-width:40ch">{{ c.footer.blurb }}</p>
+        <p style="font-size:11.5px;line-height:1.6;margin-top:14px;color:rgba(255,255,255,.42)">{{ c.footer.legal }}</p>
+      </div>
+      <sc-for list="{{ c.footer.cols }}" as="col" hint-placeholder-count="3">
+        <div>
+          <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:700;margin-bottom:12px">{{ col.h }}</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+              <a href="#" style="color:rgba(255,255,255,.8);font-size:13px">{{ it }}</a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1)">
+      <div style="max-width:1220px;margin:0 auto;padding:16px 30px;display:flex;gap:18px;font-size:11.5px;color:rgba(255,255,255,.42)">
+        <span>© 2026 Harbor &amp; Vale Advisory LLC</span>
+        <span style="margin-left:auto">{{ c.footer.built }}</span>
+      </div>
+    </div>
+  </footer>
+
+  <sc-if value="{{ demoBadge }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:20px;bottom:20px;z-index:80;background:rgba(16,26,46,.92);color:#fff;border-radius:8px;padding:8px 15px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700">Demo environment</div>
+  </sc-if>
+
+  <sc-if value="{{ chatEnabled }}" hint-placeholder-val="{{ true }}">
+  <div style="position:fixed;right:24px;bottom:24px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:14px">
+    <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="width:344px;background:#fff;border:1px solid var(--hv-line);border-radius:14px;box-shadow:0 30px 60px -20px rgba(16,26,46,.5);overflow:hidden;animation:hvFade .25s ease">
+        <div style="background:var(--hv-navy);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:11px">
+          <span style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">HV</span>
+          <span style="line-height:1.25">
+            <span style="display:block;font-family:var(--hv-display);font-weight:700;font-size:14.5px">{{ c.chat.title }}</span>
+            <span style="display:block;font-size:11px;color:rgba(255,255,255,.7)">{{ c.chat.status }}</span>
+          </span>
+          <button onClick="{{ toggleChat }}" style="margin-left:auto;background:none;border:0;color:rgba(255,255,255,.8);font-size:20px;cursor:pointer;line-height:1">×</button>
+        </div>
+        <div style="padding:18px;background:var(--hv-fog);display:flex;flex-direction:column;gap:12px;max-height:260px;overflow:auto">
+          <sc-for list="{{ chatLog }}" as="m" hint-placeholder-count="2">
+            <div style="{{ m.style }}">{{ m.text }}</div>
+          </sc-for>
+        </div>
+        <div style="padding:12px;border-top:1px solid var(--hv-line);display:flex;flex-wrap:wrap;gap:7px">
+          <sc-for list="{{ chatChips }}" as="q" hint-placeholder-count="3">
+            <button onClick="{{ q.pick }}" style="background:var(--hv-mint-soft);color:#0B7A58;border:0;border-radius:6px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer">{{ q.label }}</button>
+          </sc-for>
+        </div>
+        <div style="padding:9px 14px;border-top:1px solid var(--hv-line);font-size:10.5px;color:var(--hv-muted);display:flex;align-items:center;gap:7px">
+          <span style="width:15px;height:15px;border-radius:4px;background:var(--hv-navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700">CV</span>
+          {{ c.chat.powered }}
+        </div>
+      </div>
+    </sc-if>
+    <button onClick="{{ toggleChat }}" style="width:56px;height:56px;border-radius:14px;border:0;background:var(--hv-navy);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(16,26,46,.7)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"></path></svg>
+    </button>
+  </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#00A97A&quot;,&quot;options&quot;:[&quot;#00A97A&quot;,&quot;#2D6CDF&quot;,&quot;#C08A2E&quot;,&quot;#B4553F&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;showChat&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo surfaces&quot;},&quot;showDemoBadge&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo surfaces&quot;}}">
+class Component extends DCLogic {
+  state = { page:'home', lang:'en', chatOpen:false, tab:'contact', step:0, sent:false,
+    q:{entity:'foreign-sub', volume:'50-250k', banks:'2'}, addons:['compliance'],
+    form:{company:'',name:'',email:'',country:'',entity:'',volume:'',msg:'',timeline:''},
+    chatLog:[{who:'bot',text:'Hi — I can tell you what a US banking setup would involve for your company. Where is it incorporated?'}] };
+
+  static COPY = {
+    en:{
+      top:{tag:'New York · Lisbon · Singapore — serving companies in 32 countries', portal:'Client portal'},
+      nav:{home:'Home', services:'Services & pricing', about:'About', contact:'Contact', quote:'Get an estimate', cta:'Book a consultation'},
+      hero:{eyebrow:'US banking · Payments · Compliance',
+        t1:'Banking in the United States, ', tu:'without a US founder', t2:'.',
+        lead:'Harbor & Vale sets up compliant US banking, payment processing and ongoing reporting for foreign-owned companies — so you can invoice American customers the way they expect to be invoiced.',
+        cta1:'Estimate my setup', cta2:'See services & pricing',
+        marks:['No US residency required','Fixed onboarding fee','Banking partners in 4 states'],
+        panelKicker:'Client workspace', panelState:'On track',
+        panelTitle:'Lumen Analytics GmbH', panelSub:'Delaware C-Corp · onboarding week 2 of 4',
+        panelRows:[{label:'EIN issued by IRS',state:'Complete'},{label:'Operating agreement & KYB pack',state:'Complete'},{label:'Business account — Signature review',state:'In review'},{label:'Payment processor underwriting',state:'Queued'}],
+        panelFoot:'Documents and approvals tracked in CaseVault'},
+      stats:[{v:'480+',l:'Foreign-owned companies onboarded'},{v:'6 days',l:'Median time to a funded account'},{v:'9',l:'US banking and EMI partners'},{v:'32',l:'Countries of client incorporation'}],
+      svc:{eyebrow:'What we do', title:'Three things, done properly, for the long term.',
+        lead:'We are not a company-formation mill. We take a small number of clients each month and stay on the file after the account opens — because that is when the compliance work actually starts.'},
+      services:[
+        {n:'01', title:'US business bank accounts', desc:'We prepare the KYB package your bank actually reviews, introduce you to the right partner for your risk profile, and sit in the calls with you.', meta:'Typically funded in 6–14 days'},
+        {n:'02', title:'Payment processing setup', desc:'Merchant underwriting, processor selection, chargeback policy and settlement routing back to your home entity.', meta:'Card, ACH and wire rails'},
+        {n:'03', title:'Ongoing compliance', desc:'Federal and state filings, BOI reporting, sales tax registration, bookkeeping and a year-end package your accountant can use.', meta:'Monthly retainer'}],
+      quote:{eyebrow:'Instant estimate', title:'Know the cost before you book a call.',
+        lead:'Three questions gives you a realistic range. Every number below is what we would actually quote — we do not discount off an inflated list price.',
+        notes:['Fixed onboarding fee, invoiced in two parts','Monthly retainer cancellable with 30 days notice','Government and bank fees passed through at cost'],
+        formName:'Engagement estimator', autosave:'Saved automatically',
+        addonsLabel:'Add-on services', estLabel:'Your indicative engagement',
+        setupSuffix:'one-time onboarding', monthlySuffix:'per month thereafter',
+        disclaimer:'Indicative only. Final scope is confirmed after a 30-minute call and a review of your existing structure.',
+        cta:'Book the call',
+        fields:[
+          {id:'entity', label:'Your situation', options:[{v:'new-us',label:'No US entity yet'},{v:'foreign-sub',label:'Foreign parent, need a US subsidiary'},{v:'has-us',label:'US entity exists, need banking'}]},
+          {id:'volume', label:'Expected monthly US revenue', options:[{v:'0-50k',label:'Under $50k'},{v:'50-250k',label:'$50k–$250k'},{v:'250k-1m',label:'$250k–$1M'},{v:'1m+',label:'Over $1M'}]},
+          {id:'banks', label:'How many accounts do you need?', options:[{v:'1',label:'One'},{v:'2',label:'Two'},{v:'3+',label:'Three or more'}]}],
+        addons:[{id:'compliance',label:'Ongoing bookkeeping & filings',price:'+$390/mo'},{id:'payments',label:'Payment processor underwriting',price:'+$1,200'},{id:'tax',label:'Sales tax registration (multi-state)',price:'+$850'}]},
+      proc:{eyebrow:'Engagement', title:'Four weeks from first call to a funded account.',
+        steps:[{n:'01',title:'Structure review',desc:'We look at your existing entity, ownership chain and revenue model, then tell you which US structure the banks will accept.',time:'Week 1'},
+          {n:'02',title:'Entity & EIN',desc:'Formation or registration where needed, EIN from the IRS, and the governance documents underwriters ask for.',time:'Week 1–2'},
+          {n:'03',title:'Bank introduction',desc:'We submit a prepared KYB package to the right partner and attend the onboarding call with you.',time:'Week 2–3'},
+          {n:'04',title:'Payments & handover',desc:'Processor underwriting, settlement routing, and a compliance calendar handed to your team.',time:'Week 4'}]},
+      testi:[{i:'LB',quote:'Two banks had already turned us down before we found Harbor & Vale. They rewrote the KYB narrative, and the third bank approved us in nine days.',name:'Lena Brandt',role:'CFO, Lumen Analytics GmbH · Berlin'},
+        {i:'SO',quote:'We needed to invoice US clients in USD without moving anyone there. The subsidiary and the account were live before our first American contract started.',name:'Sofia Oliveira',role:'Founder, Norte Digital · Porto'},
+        {i:'RK',quote:'The monthly retainer replaced three vendors. Filings, bookkeeping and the year-end package now arrive without me chasing anyone.',name:'Rahul Kapoor',role:'Group Controller, Aeris Systems · Singapore'}],
+      svcPage:{eyebrow:'Services & pricing', title:'Transparent scope. Fixed onboarding. Honest retainers.',
+        lead:'Choose the engagement that matches where you are. Government filing fees, bank minimums and processor reserves are passed through at cost and shown on every invoice.',
+        popular:'Most chosen', choose:'Start here', detailTitle:'What is included, in detail',
+        plans:[
+          {name:'Launch', sub:'For companies with no US presence yet.', price:'$2,450', unit:'one-time', note:'Then $190/mo for filings',
+            features:['Delaware or Wyoming entity formation','EIN registration with the IRS','Registered agent, first year','Operating agreement & ownership chart','One business bank account introduction','BOI beneficial ownership report']},
+          {name:'Operate', sub:'For companies invoicing US customers monthly.', featured:true, price:'$3,900', unit:'one-time', note:'Then $390/mo retainer',
+            features:['Everything in Launch','Two banking partner introductions','Payment processor underwriting','Monthly bookkeeping to US GAAP','Federal and state filing calendar','Quarterly review call with your advisor']},
+          {name:'Scale', sub:'For groups with multiple entities or states.', price:'$6,800', unit:'one-time', note:'Then $890/mo retainer',
+            features:['Everything in Operate','Multi-state sales tax registration','Intercompany and transfer pricing memo','Treasury and settlement routing design','Audit-ready year-end package','Named advisor with a 4-hour SLA']}],
+        details:[
+          {title:'US business bank accounts', desc:'The part everyone underestimates. Approval depends far more on how the file is presented than on the numbers in it.',
+            bullets:['Risk profiling against 9 partner banks','KYB document pack and business narrative','Beneficial ownership verification','Non-resident director onboarding','Account opening call attendance','Second account for FX or reserves']},
+          {title:'Payment processing', desc:'Getting underwritten is one problem; getting settled money back to your home entity cleanly is another.',
+            bullets:['Processor selection by industry code','Merchant application and underwriting','Chargeback and refund policy drafting','ACH and wire rail configuration','Settlement routing to the parent entity','PCI scope review']},
+          {title:'Ongoing compliance', desc:'A US entity generates obligations whether or not it trades. Missing them is what closes accounts.',
+            bullets:['Federal 1120 / 5472 coordination','State franchise and annual reports','BOI reporting and updates','Monthly bookkeeping and reconciliation','Sales tax nexus monitoring','Year-end package for your auditor']}]},
+      about:{eyebrow:'About Harbor & Vale', title:'Built by people who were on the other side of the desk.',
+        p1:'Harbor & Vale was founded in 2018 by a former bank onboarding lead and a cross-border tax adviser who kept meeting the same problem: good foreign companies rejected by US banks for reasons nobody would explain to them.',
+        p2:'We are twelve people across New York, Lisbon and Singapore. We do not sell company formation as a product — every engagement starts with whether a US entity is the right answer at all.',
+        creds:[{k:'Regulated partners',v:'We work only with FDIC-insured banks and licensed EMIs.'},{k:'AML trained',v:'Every adviser holds a current AML/KYC certification.'},{k:'Independent',v:'No referral commissions from any banking partner.'},{k:'Three time zones',v:'Coverage from Singapore open to New York close.'}],
+        teamTitle:'Who you will work with', teamLead:'Small teams, named advisers. You will not be handed to an account manager after signing.',
+        team:[{i:'MV',name:'Miriam Vale',role:'Managing Partner',bio:'Twelve years in commercial bank onboarding. Leads banking strategy and partner relationships.'},
+          {i:'TH',name:'Thomas Harbor',role:'Partner, Tax & Structuring',bio:'Cross-border tax adviser. Handles entity structure, treaty questions and transfer pricing.'},
+          {i:'AN',name:'Adaeze Nwosu',role:'Director, Compliance',bio:'Runs AML review, BOI reporting and the ongoing filing calendar for every client.'},
+          {i:'KT',name:'Kenji Tanaka',role:'Head of Payments',bio:'Processor underwriting and settlement design. Based in Singapore, covers APAC clients.'}]},
+      contact:{eyebrow:'Contact', title:'Start with the facts of your situation.',
+        lead:'Send a short note, or complete the intake and we will come to the first call already knowing your structure.',
+        info:[{k:'New York',v:'1 Liberty Plaza, 23rd Floor\nNew York, NY 10006'},{k:'Phone',v:'+1 (212) 555-0193'},{k:'Email',v:'advisors@harborvale.com'},{k:'Hours',v:'Mon–Fri, 8:00–19:00 ET · Calls in CET and SGT by request'}],
+        tabs:{contact:'Quick contact', intake:'Client intake'},
+        steps:['Company','Structure','Timeline'],
+        back:'Back', next:'Continue', submit:'Submit intake', secure:'Encrypted · SOC 2 hosted',
+        sentTitle:'Received — thank you.', sentBody:'An adviser will review your structure and reply within one business day with an agenda for the first call.',
+        sentRef:'Engagement HV-2026-0288 opened in CaseVault', another:'Send another message'},
+      fields:{contact:[{id:'name',label:'Your name',ph:'Lena Brandt'},{id:'email',label:'Work email',ph:'you@company.com'},{id:'company',label:'Company',ph:'Lumen Analytics GmbH'},{id:'country',label:'Country of incorporation',ph:'Germany'},{id:'msg',label:'What do you need?',area:true,ph:'A sentence or two about your situation.'}],
+        intake:[[{id:'company',label:'Legal company name',ph:'Lumen Analytics GmbH'},{id:'country',label:'Country of incorporation',ph:'Germany'},{id:'name',label:'Primary contact',ph:'Lena Brandt'},{id:'email',label:'Work email',ph:'you@company.com'}],
+          [{id:'entity',label:'Existing US presence',sel:['None','US entity, no bank account','US entity with banking','Only a payment processor']},{id:'volume',label:'Expected monthly US revenue',sel:['Under $50k','$50k–$250k','$250k–$1M','Over $1M']},{id:'msg',label:'Ownership structure',area:true,ph:'Shareholders above 25%, parent entities, and where directors are resident.'}],
+          [{id:'timeline',label:'When do you need to be operational?',sel:['Within 30 days','1–3 months','3–6 months','Exploring options']},{id:'msg',label:'Anything that has gone wrong before?',area:true,ph:'Previous bank rejections, closed accounts, frozen processor funds.'}]]},
+      band:{title:'A 30-minute call will tell you if this is worth doing.', lead:'No pitch deck. We will tell you plainly whether a US entity solves your problem or creates a new one.', btn:'Book a consultation'},
+      chat:{title:'Harbor & Vale', status:'Advisers online · replies in minutes', powered:'Forms and chat powered by CaseVault',
+        chips:['Can a non-resident open a US account?','How long does it take?','What does it cost?'],
+        replies:{'Can a non-resident open a US account?':'Yes — no US residency or partner is required. What matters is the entity structure and how the beneficial ownership is documented. We work with 9 partner banks that onboard non-resident owners.',
+          'How long does it take?':'Median is six days from a complete file to a funded account, and about four weeks end to end if the US entity does not exist yet.',
+          'What does it cost?':'Onboarding is fixed: $2,450 Launch, $3,900 Operate, $6,800 Scale. Retainers run $190–$890 per month. Bank and government fees are passed through at cost.'}},
+      footer:{blurb:'Cross-border finance advisers for foreign-owned companies operating in the United States.',
+        legal:'Harbor & Vale Advisory LLC is not a bank, a law firm, or a registered investment adviser. Banking services are provided by our partner institutions.',
+        built:'A demonstration site · forms by CaseVault',
+        cols:[{h:'Services',items:['US bank accounts','Payment processing','Ongoing compliance','Entity structuring']},{h:'Firm',items:['About us','Our advisers','Pricing','Careers']},{h:'Resources',items:['Engagement estimator','Onboarding checklist','Client portal','Security']}]}
+    },
+    fr:{
+      top:{tag:'New York · Lisbonne · Singapour — au service d’entreprises dans 32 pays', portal:'Portail client'},
+      nav:{home:'Accueil', services:'Services et tarifs', about:'À propos', contact:'Contact', quote:'Obtenir une estimation', cta:'Réserver une consultation'},
+      hero:{eyebrow:'Banques américaines · Paiements · Conformité',
+        t1:'Une banque aux États-Unis, ', tu:'sans fondateur américain', t2:'.',
+        lead:'Harbor & Vale met en place des comptes bancaires, des paiements et une conformité continue aux États-Unis pour les entreprises étrangères — afin que vous puissiez facturer vos clients américains comme ils s’y attendent.',
+        cta1:'Estimer mon dossier', cta2:'Voir les services et tarifs',
+        marks:['Aucune résidence américaine requise','Honoraires d’intégration fixes','Partenaires bancaires dans 4 États'],
+        panelKicker:'Espace client', panelState:'Dans les temps',
+        panelTitle:'Lumen Analytics GmbH', panelSub:'C-Corp du Delaware · semaine 2 sur 4',
+        panelRows:[{label:'EIN délivré par l’IRS',state:'Terminé'},{label:'Statuts et dossier KYB',state:'Terminé'},{label:'Compte d’entreprise — examen bancaire',state:'En révision'},{label:'Souscription du prestataire de paiement',state:'En attente'}],
+        panelFoot:'Documents et approbations suivis dans CaseVault'},
+      stats:[{v:'480+',l:'Entreprises étrangères intégrées'},{v:'6 jours',l:'Délai médian jusqu’à un compte approvisionné'},{v:'9',l:'Partenaires bancaires et EMI'},{v:'32',l:'Pays d’immatriculation des clients'}],
+      svc:{eyebrow:'Nos services', title:'Trois choses, bien faites, sur la durée.',
+        lead:'Nous ne sommes pas une usine à constitution de sociétés. Nous acceptons peu de clients par mois et restons sur le dossier après l’ouverture du compte — c’est là que la conformité commence vraiment.'},
+      services:[
+        {n:'01', title:'Comptes bancaires américains', desc:'Nous préparons le dossier KYB que la banque examine réellement, vous présentons au bon partenaire selon votre profil de risque et participons aux appels.', meta:'Approvisionné en 6 à 14 jours'},
+        {n:'02', title:'Mise en place des paiements', desc:'Souscription marchande, choix du prestataire, politique de rétrofacturation et rapatriement des règlements vers votre entité mère.', meta:'Cartes, ACH et virements'},
+        {n:'03', title:'Conformité continue', desc:'Déclarations fédérales et étatiques, rapport BOI, taxes de vente, tenue de livres et dossier de fin d’exercice utilisable par votre comptable.', meta:'Forfait mensuel'}],
+      quote:{eyebrow:'Estimation immédiate', title:'Connaissez le coût avant de réserver un appel.',
+        lead:'Trois questions suffisent pour une fourchette réaliste. Chaque montant est celui que nous facturons réellement — aucun rabais sur un prix gonflé.',
+        notes:['Honoraires d’intégration fixes, facturés en deux versements','Forfait mensuel résiliable avec un préavis de 30 jours','Frais bancaires et gouvernementaux refacturés au coût'],
+        formName:'Estimateur de mandat', autosave:'Enregistré automatiquement',
+        addonsLabel:'Services complémentaires', estLabel:'Votre mandat indicatif',
+        setupSuffix:'intégration unique', monthlySuffix:'par mois ensuite',
+        disclaimer:'Indicatif seulement. La portée finale est confirmée après un appel de 30 minutes et l’examen de votre structure.',
+        cta:'Réserver l’appel',
+        fields:[
+          {id:'entity', label:'Votre situation', options:[{v:'new-us',label:'Aucune entité américaine'},{v:'foreign-sub',label:'Société mère étrangère, filiale à créer'},{v:'has-us',label:'Entité existante, besoin d’une banque'}]},
+          {id:'volume', label:'Revenus américains mensuels prévus', options:[{v:'0-50k',label:'Moins de 50 k$'},{v:'50-250k',label:'50 k$ à 250 k$'},{v:'250k-1m',label:'250 k$ à 1 M$'},{v:'1m+',label:'Plus de 1 M$'}]},
+          {id:'banks', label:'Combien de comptes vous faut-il?', options:[{v:'1',label:'Un'},{v:'2',label:'Deux'},{v:'3+',label:'Trois ou plus'}]}],
+        addons:[{id:'compliance',label:'Tenue de livres et déclarations',price:'+390 $/mois'},{id:'payments',label:'Souscription du prestataire de paiement',price:'+1 200 $'},{id:'tax',label:'Immatriculation aux taxes de vente',price:'+850 $'}]},
+      proc:{eyebrow:'Déroulement', title:'Quatre semaines entre le premier appel et un compte actif.',
+        steps:[{n:'01',title:'Examen de la structure',desc:'Nous examinons votre entité, votre chaîne de propriété et votre modèle de revenus, puis indiquons la structure américaine que les banques accepteront.',time:'Semaine 1'},
+          {n:'02',title:'Entité et EIN',desc:'Constitution ou immatriculation, EIN auprès de l’IRS et documents de gouvernance exigés par les souscripteurs.',time:'Semaines 1–2'},
+          {n:'03',title:'Introduction bancaire',desc:'Nous soumettons un dossier KYB préparé au bon partenaire et participons à l’appel d’ouverture avec vous.',time:'Semaines 2–3'},
+          {n:'04',title:'Paiements et transfert',desc:'Souscription du prestataire, acheminement des règlements et calendrier de conformité remis à votre équipe.',time:'Semaine 4'}]},
+      testi:[{i:'LB',quote:'Deux banques nous avaient déjà refusés. Harbor & Vale a réécrit le dossier KYB et la troisième banque nous a approuvés en neuf jours.',name:'Lena Brandt',role:'Directrice financière, Lumen Analytics GmbH · Berlin'},
+        {i:'SO',quote:'Nous devions facturer en USD sans y installer personne. La filiale et le compte étaient actifs avant le début de notre premier contrat américain.',name:'Sofia Oliveira',role:'Fondatrice, Norte Digital · Porto'},
+        {i:'RK',quote:'Le forfait mensuel a remplacé trois fournisseurs. Déclarations, comptabilité et dossier annuel arrivent sans que je relance personne.',name:'Rahul Kapoor',role:'Contrôleur de groupe, Aeris Systems · Singapour'}],
+      svcPage:{eyebrow:'Services et tarifs', title:'Portée transparente. Intégration à prix fixe. Forfaits honnêtes.',
+        lead:'Choisissez le mandat correspondant à votre situation. Les frais gouvernementaux, minimums bancaires et réserves des prestataires sont refacturés au coût et détaillés sur chaque facture.',
+        popular:'Le plus choisi', choose:'Commencer ici', detailTitle:'Ce qui est inclus, en détail',
+        plans:[
+          {name:'Launch', sub:'Pour les entreprises sans présence américaine.', price:'2 450 $', unit:'unique', note:'Puis 190 $/mois pour les déclarations',
+            features:['Constitution au Delaware ou Wyoming','Immatriculation EIN auprès de l’IRS','Agent enregistré, première année','Statuts et organigramme de propriété','Une introduction bancaire','Rapport BOI sur les bénéficiaires effectifs']},
+          {name:'Operate', sub:'Pour les entreprises facturant chaque mois aux États-Unis.', featured:true, price:'3 900 $', unit:'unique', note:'Puis forfait de 390 $/mois',
+            features:['Tout ce qui est inclus dans Launch','Deux introductions bancaires','Souscription du prestataire de paiement','Tenue de livres mensuelle (US GAAP)','Calendrier des déclarations','Appel de révision trimestriel']},
+          {name:'Scale', sub:'Pour les groupes multi-entités ou multi-États.', price:'6 800 $', unit:'unique', note:'Puis forfait de 890 $/mois',
+            features:['Tout ce qui est inclus dans Operate','Immatriculation multi-États aux taxes','Note sur les prix de transfert','Conception de la trésorerie et des règlements','Dossier annuel prêt pour l’audit','Conseiller nommé, délai de 4 heures']}],
+        details:[
+          {title:'Comptes bancaires américains', desc:'La partie que tout le monde sous-estime. L’approbation dépend bien plus de la présentation du dossier que des chiffres qu’il contient.',
+            bullets:['Profilage du risque auprès de 9 banques','Dossier KYB et récit d’entreprise','Vérification des bénéficiaires effectifs','Intégration de dirigeants non-résidents','Présence à l’appel d’ouverture','Deuxième compte pour le change ou les réserves']},
+          {title:'Traitement des paiements', desc:'Être souscrit est un problème; rapatrier proprement les règlements vers votre entité mère en est un autre.',
+            bullets:['Choix du prestataire selon le code d’activité','Demande marchande et souscription','Rédaction des politiques de remboursement','Configuration des rails ACH et virement','Acheminement vers l’entité mère','Revue de la portée PCI']},
+          {title:'Conformité continue', desc:'Une entité américaine génère des obligations, qu’elle négocie ou non. Les manquer fait fermer les comptes.',
+            bullets:['Coordination des formulaires 1120 / 5472','Rapports annuels et franchise d’État','Déclaration BOI et mises à jour','Comptabilité et rapprochements mensuels','Suivi du nexus fiscal','Dossier annuel pour votre auditeur']}]},
+      about:{eyebrow:'À propos', title:'Fondé par des gens qui étaient de l’autre côté du bureau.',
+        p1:'Harbor & Vale a été fondé en 2018 par une ancienne responsable d’intégration bancaire et un fiscaliste transfrontalier, confrontés au même problème : de bonnes entreprises étrangères refusées par les banques américaines sans explication.',
+        p2:'Nous sommes douze personnes à New York, Lisbonne et Singapour. Nous ne vendons pas la constitution de sociétés comme un produit — chaque mandat commence par la question de savoir si une entité américaine est vraiment la bonne réponse.',
+        creds:[{k:'Partenaires réglementés',v:'Uniquement des banques assurées FDIC et des EMI agréés.'},{k:'Formés en LBC',v:'Chaque conseiller détient une certification AML/KYC à jour.'},{k:'Indépendants',v:'Aucune commission de référencement de nos partenaires bancaires.'},{k:'Trois fuseaux',v:'Couverture de l’ouverture à Singapour à la clôture à New York.'}],
+        teamTitle:'Vos interlocuteurs', teamLead:'Petites équipes, conseillers nommés. Vous ne serez pas transféré à un gestionnaire de compte après la signature.',
+        team:[{i:'MV',name:'Miriam Vale',role:'Associée directrice',bio:'Douze ans en intégration bancaire commerciale. Dirige la stratégie et les partenariats bancaires.'},
+          {i:'TH',name:'Thomas Harbor',role:'Associé, fiscalité et structuration',bio:'Fiscaliste transfrontalier. Structure d’entité, conventions fiscales et prix de transfert.'},
+          {i:'AN',name:'Adaeze Nwosu',role:'Directrice, conformité',bio:'Dirige l’examen LBC, les rapports BOI et le calendrier de déclarations de chaque client.'},
+          {i:'KT',name:'Kenji Tanaka',role:'Responsable des paiements',bio:'Souscription et conception des règlements. Basé à Singapour, couvre l’Asie-Pacifique.'}]},
+      contact:{eyebrow:'Contact', title:'Commencez par les faits de votre situation.',
+        lead:'Envoyez un mot rapide ou remplissez l’accueil : nous arriverons au premier appel en connaissant déjà votre structure.',
+        info:[{k:'New York',v:'1 Liberty Plaza, 23e étage\nNew York, NY 10006'},{k:'Téléphone',v:'+1 212 555-0193'},{k:'Courriel',v:'conseillers@harborvale.com'},{k:'Heures',v:'Lun–ven, 8 h à 19 h HE · Appels en CET et SGT sur demande'}],
+        tabs:{contact:'Message rapide', intake:'Accueil client'},
+        steps:['Entreprise','Structure','Échéancier'],
+        back:'Retour', next:'Continuer', submit:'Envoyer l’accueil', secure:'Chiffré · hébergement SOC 2',
+        sentTitle:'Bien reçu — merci.', sentBody:'Un conseiller examinera votre structure et répondra en un jour ouvrable avec un ordre du jour pour le premier appel.',
+        sentRef:'Mandat HV-2026-0288 ouvert dans CaseVault', another:'Envoyer un autre message'},
+      fields:{contact:[{id:'name',label:'Votre nom',ph:'Lena Brandt'},{id:'email',label:'Courriel professionnel',ph:'vous@entreprise.com'},{id:'company',label:'Entreprise',ph:'Lumen Analytics GmbH'},{id:'country',label:'Pays d’immatriculation',ph:'Allemagne'},{id:'msg',label:'De quoi avez-vous besoin?',area:true,ph:'Une phrase ou deux sur votre situation.'}],
+        intake:[[{id:'company',label:'Dénomination légale',ph:'Lumen Analytics GmbH'},{id:'country',label:'Pays d’immatriculation',ph:'Allemagne'},{id:'name',label:'Contact principal',ph:'Lena Brandt'},{id:'email',label:'Courriel professionnel',ph:'vous@entreprise.com'}],
+          [{id:'entity',label:'Présence américaine actuelle',sel:['Aucune','Entité sans compte bancaire','Entité avec banque','Seulement un prestataire de paiement']},{id:'volume',label:'Revenus américains mensuels prévus',sel:['Moins de 50 k$','50 k$ à 250 k$','250 k$ à 1 M$','Plus de 1 M$']},{id:'msg',label:'Structure de propriété',area:true,ph:'Actionnaires de plus de 25 %, sociétés mères et résidence des dirigeants.'}],
+          [{id:'timeline',label:'Quand devez-vous être opérationnel?',sel:['Dans les 30 jours','1 à 3 mois','3 à 6 mois','À l’étude']},{id:'msg',label:'Quelque chose a-t-il mal tourné auparavant?',area:true,ph:'Refus bancaires, comptes fermés, fonds gelés.'}]]},
+      band:{title:'Un appel de 30 minutes vous dira si cela en vaut la peine.', lead:'Sans présentation commerciale. Nous vous dirons franchement si une entité américaine règle votre problème ou en crée un nouveau.', btn:'Réserver une consultation'},
+      chat:{title:'Harbor & Vale', status:'Conseillers en ligne · réponse en quelques minutes', powered:'Formulaires et clavardage propulsés par CaseVault',
+        chips:['Un non-résident peut-il ouvrir un compte?','Combien de temps cela prend-il?','Combien ça coûte?'],
+        replies:{'Un non-résident peut-il ouvrir un compte?':'Oui — aucune résidence ni associé américain n’est requis. Ce qui compte, c’est la structure de l’entité et la documentation des bénéficiaires effectifs. Neuf banques partenaires acceptent les propriétaires non-résidents.',
+          'Combien de temps cela prend-il?':'Six jours en médiane entre un dossier complet et un compte approvisionné, et environ quatre semaines au total si l’entité américaine n’existe pas encore.',
+          'Combien ça coûte?':'L’intégration est à prix fixe : 2 450 $ Launch, 3 900 $ Operate, 6 800 $ Scale. Les forfaits vont de 190 $ à 890 $ par mois. Les frais bancaires et gouvernementaux sont refacturés au coût.'}},
+      footer:{blurb:'Conseillers en finance transfrontalière pour les entreprises étrangères actives aux États-Unis.',
+        legal:'Harbor & Vale Advisory LLC n’est ni une banque, ni un cabinet d’avocats, ni un conseiller en placement inscrit. Les services bancaires sont fournis par nos institutions partenaires.',
+        built:'Site de démonstration · formulaires par CaseVault',
+        cols:[{h:'Services',items:['Comptes bancaires américains','Traitement des paiements','Conformité continue','Structuration d’entité']},{h:'Cabinet',items:['À propos','Nos conseillers','Tarifs','Carrières']},{h:'Ressources',items:['Estimateur de mandat','Liste d’intégration','Portail client','Sécurité']}]}
+    }
+  };
+
+  static PRICE = {
+    entity:{'new-us':2450,'foreign-sub':3900,'has-us':1850},
+    volumeMul:{'0-50k':1,'50-250k':1,'250k-1m':1.25,'1m+':1.5},
+    banks:{'1':0,'2':600,'3+':1400},
+    monthlyBase:{'0-50k':190,'50-250k':390,'250k-1m':590,'1m+':890},
+    addon:{compliance:{m:390},payments:{s:1200},tax:{s:850}}
+  };
+
+  go = (p) => () => { this.setState({page:p, sent:false}); window.scrollTo({top:0}); };
+
+  renderVals() {
+    const s = this.state, c = Component.COPY[s.lang];
+    const accent = this.props.accent ?? '#00A97A';
+    if (typeof document !== 'undefined') document.documentElement.style.setProperty('--hv-mint', accent);
+    const fr = s.lang === 'fr';
+    const money = (n) => fr ? n.toLocaleString('fr-CA').replace(/\u202f|\u00a0/g,' ') + ' $' : '$' + n.toLocaleString('en-US');
+
+    const navKeys = ['home','services','about','contact'];
+    const navItems = navKeys.map(k => ({
+      label:c.nav[k], go:this.go(k),
+      style:`background:transparent;border:0;border-bottom:2px solid ${s.page===k?'#00A97A':'transparent'};padding:11px 13px;font-size:14px;font-weight:${s.page===k?600:500};color:${s.page===k?'var(--hv-navy)':'var(--hv-slate)'};cursor:pointer`
+    }));
+
+    const P = Component.PRICE;
+    let setup = Math.round((P.entity[s.q.entity] * P.volumeMul[s.q.volume] + P.banks[s.q.banks]) / 50) * 50;
+    let monthly = P.monthlyBase[s.q.volume];
+    s.addons.forEach(id => { const a = P.addon[id]; if (a.s) setup += a.s; if (a.m) monthly = Math.max(monthly, a.m); });
+
+    const quoteFields = c.quote.fields.map(f => ({
+      label:f.label,
+      options:f.options.map(o => {
+        const on = s.q[f.id] === o.v;
+        return { label:o.label, pick:() => this.setState(st => ({q:{...st.q,[f.id]:o.v}})),
+          style:`border:1px solid ${on?'#101A2E':'var(--hv-line)'};background:${on?'#101A2E':'#fff'};color:${on?'#fff':'var(--hv-slate)'};border-radius:7px;padding:9px 15px;font-size:13px;font-weight:${on?600:500};cursor:pointer;transition:all .15s ease` };
+      })
+    }));
+
+    const addons = c.quote.addons.map(a => {
+      const on = s.addons.includes(a.id);
+      return { label:a.label, price:a.price,
+        toggle:() => this.setState(st => ({addons: on ? st.addons.filter(x => x !== a.id) : [...st.addons, a.id]})),
+        style:`display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid ${on?'#00A97A':'var(--hv-line)'};background:${on?'var(--hv-mint-soft)':'#fff'};border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--hv-navy);cursor:pointer`,
+        box:`width:16px;height:16px;border-radius:4px;flex:none;border:1.5px solid ${on?'#00A97A':'var(--hv-line)'};background:${on?'#00A97A':'#fff'}` };
+    });
+
+    const plans = c.svcPage.plans.map(p => {
+      const f = !!p.featured;
+      return { name:p.name, sub:p.sub, price:p.price, unit:p.unit, note:p.note, features:p.features, featured:f,
+        card:`border:1px solid ${f?'#101A2E':'var(--hv-line)'};border-radius:14px;padding:30px;background:${f?'var(--hv-navy)':'#fff'};color:${f?'#fff':'var(--hv-ink)'};display:flex;flex-direction:column;box-shadow:${f?'0 26px 50px -28px rgba(16,26,46,.7)':'none'}`,
+        h:`font-size:22px;color:${f?'#fff':'var(--hv-navy)'};margin-bottom:8px`,
+        subStyle:`font-size:13.5px;line-height:1.55;color:${f?'rgba(255,255,255,.72)':'var(--hv-slate)'}`,
+        priceStyle:`font-family:var(--hv-display);font-weight:700;font-size:34px;line-height:1;color:${f?'#fff':'var(--hv-navy)'}`,
+        unitStyle:`font-size:13px;color:${f?'rgba(255,255,255,.6)':'var(--hv-muted)'}`,
+        noteStyle:`font-size:12.5px;color:${f?'rgba(255,255,255,.6)':'var(--hv-muted)'}`,
+        featStyle:`display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:${f?'rgba(255,255,255,.85)':'var(--hv-slate)'}`,
+        tick:f ? '#7FE9C4' : '#00A97A',
+        btn:`margin-top:auto;background:${f?'#00A97A':'#fff'};color:${f?'#fff':'var(--hv-navy)'};border:1px solid ${f?'#00A97A':'var(--hv-line)'};border-radius:8px;padding:13px 20px;font-family:var(--hv-display);font-weight:700;font-size:14px;cursor:pointer;width:100%` };
+    });
+
+    const isIntake = s.tab === 'intake';
+    const rawFields = isIntake ? c.fields.intake[s.step] : c.fields.contact;
+    const fields = rawFields.map(f => ({
+      label:f.label, ph:f.ph || '', value:s.form[f.id] || '',
+      isSelect:!!f.sel, isArea:!!f.area, isText:!f.sel && !f.area, options:f.sel || [],
+      wrap:`display:block;grid-column:${(f.area || f.sel) ? 'span 2' : 'span 1'}`,
+      onChange:(e) => { const v = e.target.value; this.setState(st => ({form:{...st.form,[f.id]:v}})); }
+    }));
+    const lastStep = !isIntake || s.step === 2;
+
+    return {
+      c, navItems, isHome:s.page==='home', isServices:s.page==='services', isAbout:s.page==='about', isContact:s.page==='contact',
+      goHome:this.go('home'), goServices:this.go('services'), goContact:this.go('contact'),
+      goQuote:() => { this.setState({page:'home'}); requestAnimationFrame(() => { const el = document.getElementById('quote'); if (el) window.scrollTo({top:el.offsetTop-70, behavior:'smooth'}); }); },
+      setEn:() => this.setState({lang:'en'}), setFr:() => this.setState({lang:'fr'}),
+      enBtn:`border:0;border-radius:4px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;background:${s.lang==='en'?'#fff':'transparent'};color:${s.lang==='en'?'#101A2E':'rgba(255,255,255,.7)'}`,
+      frBtn:`border:0;border-radius:4px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;background:${s.lang==='fr'?'#fff':'transparent'};color:${s.lang==='fr'?'#101A2E':'rgba(255,255,255,.7)'}`,
+      panelRows:c.hero.panelRows.map((r,i) => ({ label:r.label, state:r.state,
+        dot:`width:8px;height:8px;border-radius:50%;flex:none;background:${i<2?'#00A97A':i===2?'#E0A03A':'#D8D5CD'}`,
+        badge:`margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${i<2?'#0B7A58':i===2?'#A8741C':'#7B8798'}` })),
+      quoteFields, addons, plans,
+      setupPrice:money(setup), monthlyPrice:money(monthly),
+      formTabs:['contact','intake'].map(k => ({ label:c.contact.tabs[k], go:() => this.setState({tab:k, step:0, sent:false}),
+        style:`flex:1;background:${s.tab===k?'#fff':'var(--hv-fog)'};border:0;border-bottom:2px solid ${s.tab===k?'#101A2E':'transparent'};padding:17px;font-family:var(--hv-display);font-weight:700;font-size:14px;color:${s.tab===k?'var(--hv-navy)':'var(--hv-muted)'};cursor:pointer` })),
+      isIntake, fields, formSent:s.sent, showForm:!s.sent,
+      stepDots: isIntake ? c.contact.steps.map((label,i) => ({ label,
+        bar:`height:4px;border-radius:999px;background:${i<=s.step?'#00A97A':'var(--hv-line)'}`,
+        text:`margin-top:8px;font-size:11.5px;font-weight:${i===s.step?600:500};color:${i<=s.step?'var(--hv-navy)':'var(--hv-muted)'}` })) : [],
+      canBack:isIntake && s.step > 0,
+      back:() => this.setState(st => ({step:Math.max(0, st.step-1)})),
+      next:() => lastStep ? this.setState({sent:true}) : this.setState(st => ({step:st.step+1})),
+      nextLabel:lastStep ? c.contact.submit : c.contact.next,
+      resetForm:() => this.setState({sent:false, step:0, form:{company:'',name:'',email:'',country:'',entity:'',volume:'',msg:'',timeline:''}}),
+      chatEnabled:this.props.showChat ?? true, demoBadge:this.props.showDemoBadge ?? false,
+      chatOpen:s.chatOpen, toggleChat:() => this.setState(st => ({chatOpen:!st.chatOpen})),
+      chatLog:s.chatLog.map(m => ({ text:m.text,
+        style:m.who === 'bot'
+          ? 'background:#fff;border:1px solid var(--hv-line);border-radius:12px 12px 12px 3px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--hv-ink);max-width:88%'
+          : 'background:var(--hv-navy);color:#fff;border-radius:12px 12px 3px 12px;padding:12px 14px;font-size:13px;line-height:1.55;align-self:flex-end;max-width:88%' })),
+      chatChips:c.chat.chips.map(q => ({ label:q, pick:() => this.setState(st => ({
+        chatLog:[...st.chatLog, {who:'me',text:q}, {who:'bot',text:c.chat.replies[q]}] })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
